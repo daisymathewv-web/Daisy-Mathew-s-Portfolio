@@ -1,436 +1,968 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Daisy Mathew - Computer Systems Student Portfolio">
+<meta name="description" content="Daisy Mathew's personal portfolio featuring projects, skills, certificates and presentations.">
+<title>Daisy Mathew | Portfolio</title>
 
-  <title>Daisy Mathew | Portfolio</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f3ff;
+    color: #24213b;
+    line-height: 1.7;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #100d1c;
-      color: white;
-      line-height: 1.6;
-    }
+header {
+    background: #211d3b;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #c9b8ff;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #c9b8ff;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: #302956;
+    margin-bottom: 35px;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(135deg, #e8e1ff, #f8f6ff);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #292344;
+    margin-bottom: 12px;
+}
+
+.hero h2 {
+    font-size: 21px;
+    color: #7663ad;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero-avatar {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #302956;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 85px;
+    font-weight: bold;
+    border: 8px solid #c9b8ff;
+    flex-shrink: 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 22px;
+    background: #55458d;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    margin: 5px 5px 5px 0;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #302956;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: #e8e1ff;
+    color: #302956;
+}
+
+.btn-outline:hover {
+    background: #c9b8ff;
+}
+
+.about-content {
+    max-width: 950px;
+    margin: auto;
+}
+
+.about-content p {
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+.about-content h3 {
+    color: #55458d;
+    margin: 22px 0 10px;
+}
+
+.skills-grid,
+.projects-grid,
+.certifications-grid,
+.tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.skill-card,
+.project-card,
+.task-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(35,25,70,.08);
+    border-left: 5px solid #8e7ac5;
+}
+
+.skill-card h3,
+.project-card h3,
+.task-card h3 {
+    color: #302956;
+    margin-bottom: 12px;
+}
+
+.skill-card ul,
+.task-card ul {
+    padding-left: 20px;
+}
+
+.project-card p,
+.task-card p {
+    margin-bottom: 15px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.project-actions {
+.project-card .project-actions {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.project-status {
+    display: inline-block;
+    background: #eee9ff;
+    color: #55458d;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.cert-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(35,25,70,.08);
+    border-top: 5px solid #8e7ac5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cert-card h3 {
+    color: #302956;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.cert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.cert-btn {
+    flex: 1 1 100px;
+    text-align: center;
+    padding: 9px 7px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.cert-primary {
+    background: #55458d;
+    color: white;
+}
+
+.cert-secondary {
+    background: #e8e1ff;
+    color: #302956;
+}
+
+.cert-btn:hover {
+    transform: translateY(-3px);
+    opacity: .85;
+}
+
+.skill-card,
+.project-card,
+.task-card {
+    transition: .3s;
+.cert-preview {
+    width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    margin-bottom: 12px;
+    border-radius: 6px;
+}
+
+.skill-card:hover,
+.task-card:hover,
+.project-card:hover,
+.task-card:hover {
+.skill-card:hover {
+    transform: translateY(-5px);
+    transition: .3s;
+}
+
+.contact-content {
+    text-align: center;
+}
+
+.contact-content p {
+    margin: 10px 0;
+}
+
+.contact-content a {
+    color: #55458d;
+    text-decoration: none;
+}
+
+footer {
+    background: #211d3b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media (max-width: 768px) {
     header {
-      background: #1c1530;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+        flex-wrap: wrap;
     }
 
-    header h2 {
-      color: #c9a7ff;
+    .menu-toggle {
+        display: block;
     }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 8px;
-      font-size: 14px;
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding-top: 15px;
     }
 
-    nav a:hover {
-      color: #c9a7ff;
+    nav.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 55px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-avatar {
+        width: 160px;
+        height: 160px;
+        font-size: 60px;
     }
 
     section {
-      padding: 65px 8%;
+        padding: 55px 6%;
     }
 
-    .home {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
+    .cert-btn {
+        font-size: 11px;
     }
-
-    .home h1 {
-      font-size: 46px;
-      color: #c9a7ff;
-      margin-bottom: 12px;
-    }
-
-    .home p {
-      font-size: 19px;
-      max-width: 650px;
-    }
-
-    .section-title {
-      color: #c9a7ff;
-      font-size: 30px;
-      margin-bottom: 25px;
-    }
-
-    .card-container {
-      display: grid;
-      grid-template-columns: repeat(
-        auto-fit,
-        minmax(230px, 1fr)
-      );
-      gap: 20px;
-    }
-
-    .card {
-      background: #211a35;
-      padding: 22px;
-      border-radius: 12px;
-      border: 1px solid #49366d;
-      transition: 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #c9a7ff;
-    }
-
-    .card h3 {
-      color: #d7bcff;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: #ddd;
-      margin-bottom: 15px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: #9b6bdb;
-      color: white;
-      text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 6px;
-      margin: 5px 3px 0 0;
-      font-size: 13px;
-      transition: 0.3s;
-    }
-
-    .btn:hover {
-      background: #7744b5;
-    }
-
-    .about-text {
-      max-width: 800px;
-      color: #ddd;
-    }
-
-    .contact a {
-      color: #c9a7ff;
-      text-decoration: none;
-    }
-
-    .contact p {
-      margin-bottom: 10px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #1c1530;
-      color: #bbb;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      nav {
-        text-align: center;
-      }
-
-      .home h1 {
-        font-size: 34px;
-      }
-
-      .home p {
-        font-size: 16px;
-      }
-
-      section {
-        padding: 45px 6%;
-      }
-
-      .section-title {
-        font-size: 25px;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">Daisy Mathew</div>
 
-  <header>
-    <h2>Daisy Mathew</h2>
+    <div class="menu-toggle"
+         onclick="toggleMenu()"
+         role="button"
+         tabindex="0"
+         aria-label="Toggle navigation">☰</div>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#certifications">Certificates</a>
-      <a href="#tasks">Weekly Tasks</a>
-      <a href="#contact">Contact</a>
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#skills" onclick="closeMenu()">Skills</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#certifications" onclick="closeMenu()">Certificates</a>
+        <a href="#tasks" onclick="closeMenu()">Weekly Tasks</a>
+        <a href="#documents" onclick="closeMenu()">Documents</a>
+        <a href="#tasks" onclick="closeMenu()">Tasks</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
     </nav>
-  </header>
+</header>
 
-  <!-- HOME -->
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Hi, I'm Daisy Mathew</h1>
 
-  <section class="home" id="home">
+        <h2>Computer Systems Student | Tech Enthusiast | Developer</h2>
 
-    <h1>Hello, I'm Daisy Mathew</h1>
+        <p>
+            Welcome to my personal portfolio!
+            I am passionate about technology, programming,
+            artificial intelligence and creative problem-solving.
+            This website showcases my academic journey,
+            technical skills, projects, certificates and achievements.
+        </p>
 
-    <p>
-      Welcome to my portfolio. I am a Computer Systems student
-      interested in technology, programming, software development
-      and learning new skills.
-    </p>
+        <a href="#about" class="btn">Know More</a>
+        <a href="#projects" class="btn btn-outline">My Projects</a>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
 
-    <br>
+    <div class="hero-avatar">D</div>
+</section>
 
-    <a class="btn" href="#about">Discover More</a>
-
-  </section>
-
-  <!-- ABOUT -->
-
-  <section id="about">
-
+<!-- ABOUT -->
+<section id="about">
     <h2 class="section-title">About Me</h2>
 
-    <p class="about-text">
-      I am currently studying Computer Systems in Latvia.
-      I am interested in computer technology, programming,
-      web development and artificial intelligence.
-      I enjoy learning new technologies and improving my
-      technical and problem-solving skills through practical projects.
-    </p>
+    <div class="about-content">
+        <p>
+            Hello! I am Daisy Mathew, a passionate and enthusiastic
+            learner interested in technology, innovation and
+            personal development. I enjoy exploring new concepts
+            and improving my technical and creative skills.
+        </p>
 
-  </section>
+        <p>
+            I am currently studying Computer Systems in Latvia.
+            My academic journey has helped me develop an interest
+            in computer science, artificial intelligence,
+            software development and modern technologies.
+        </p>
 
-  <!-- PROJECTS -->
+        <p>
+            I believe that learning is a continuous process.
+            I always try to gain new knowledge, improve my abilities
+            and apply what I learn through practical projects.
+        </p>
 
-  <section id="projects">
+        <h3>Education</h3>
+        <p>
+            Bachelor of Computer Systems
+            <br>
+            Riga Technical University, Latvia
+        </p>
 
+        <h3>Career Goal</h3>
+        <p>
+            My goal is to build a successful career in the
+            technology field by developing strong technical
+            knowledge, gaining practical experience and
+            contributing to innovative solutions.
+        </p>
+
+        <h3>My Motto</h3>
+        <p>
+            "Keep learning, keep growing, and turn every
+            opportunity into a step towards success."
+        </p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="section-title">My Technical Skills</h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <h3>Programming</h3>
+            <ul>
+                <li>Python</li>
+                <li>Java</li>
+                <li>C Programming</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h3>Web Development</h3>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Django</li>
+                <li>Flask</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h3>Tools & Technologies</h3>
+            <ul>
+                <li>Visual Studio Code</li>
+                <li>Git and GitHub</li>
+                <li>MySQL / SQLite</li>
+                <li>Microsoft Office</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h3>Personal Skills</h3>
+            <ul>
+                <li>Communication</li>
+                <li>Problem Solving</li>
+                <li>Teamwork</li>
+                <li>Continuous Learning</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
     <h2 class="section-title">My Projects</h2>
 
-    <div class="card-container">
+    <div class="projects-grid">
 
-      <div class="card">
-        <h3>Portfolio Website</h3>
-        <p>
-          A personal website created using HTML and CSS
-          to present my skills, projects and achievements.
-        </p>
-        <a class="btn" href="#contact">Contact Me</a>
-      </div>
+        <!-- CAMPUSBITE LIVE WEBSITE -->
+        <!-- CAMPUSBITE -->
+        <div class="project-card">
+            <span class="project-status">Live Website</span>
+            <span class="project-status">Live Project</span>
 
-      <div class="card">
-        <h3>AI Agency Project</h3>
-        <p>
-          A project focused on artificial intelligence,
-          automation and digital solutions.
-        </p>
-        <a class="btn" href="#contact">Contact Me</a>
-      </div>
+            <h3>CampusBite – Food Ordering System</h3>
+            <h3>CampusBite - Food Ordering System</h3>
+
+            <p>
+                CampusBite is a food ordering web application
+                designed to make the food ordering process
+                convenient and accessible.
+                The application uses Python Flask, HTML,
+                CSS and a database.
+                The project uses a Python Flask backend,
+                HTML templates and a database.
+            </p>
+
+            <div class="project-actions">
+                <a href="https://campusbite-9f7i.onrender.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn">
+                    Visit CampusBite Website →
+                    View Live Project →
+                </a>
+
+                <a href="https://github.com/daisymathewv-web/CampusBite"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline">
+                    View Source Code
+                </a>
+            </div>
+        </div>
+
+        <!-- PERSONAL PORTFOLIO -->
+        <!-- PORTFOLIO -->
+        <div class="project-card">
+            <span class="project-status">Portfolio</span>
+
+            <h3>Personal Portfolio Website</h3>
+
+            <p>
+                A responsive personal portfolio website
+                created using HTML, CSS and JavaScript.
+                It showcases my education, skills,
+                projects, certificates and achievements.
+            </p>
+
+            <div class="project-actions">
+                <a href="https://github.com/daisymathewv-web"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn">
+                    View GitHub
+                </a>
+            </div>
+        </div>
+
+        <!-- AI EMPLOYEE APPROVAL -->
+        <div class="project-card">
+            <span class="project-status">Academic Project</span>
+
+            <h3>AI Employee Approval System</h3>
+
+            <p>
+                An AI-based project designed to support
+                employee approval processes.
+                It focuses on using intelligent technology
+                to improve workflow efficiency and simplify
+                decision-making.
+            </p>
+
+            <div class="project-actions">
+                <a href="#contact" class="btn">
+                    Ask About Project
+                </a>
+            </div>
+        </div>
+
+        <!-- NOVAGROWTH -->
+        <div class="project-card">
+            <span class="project-status">In Development</span>
+
+            <h3>NovaGrowth AI Marketing Agency</h3>
+
+            <p>
+                An autonomous AI marketing and business
+                growth agency project designed to explore
+                AI-powered marketing workflows, business
+                automation and intelligent customer support.
+            </p>
+
+            <div class="project-actions">
+                <a href="#contact" class="btn btn-outline">
+                    Project Information
+                </a>
+            </div>
+        </div>
 
     </div>
+</section>
 
-  </section>
-
-  <!-- CERTIFICATES AND PRESENTATIONS -->
-
-  <section id="certifications">
-
+<!-- CERTIFICATES -->
+<!-- CERTIFICATES AND PRESENTATIONS -->
+<section id="certifications">
     <h2 class="section-title">
-      Certifications & Presentations
+        My Certifications & Presentations
     </h2>
 
-    <p style="margin-bottom:20px;color:#ddd;">
-      Explore my 11 certificates and their PowerPoint presentations.
+    <p style="text-align:center; margin-bottom:30px;">
+        Explore my learning achievements, certificates
+        and PowerPoint presentations.
     </p>
 
-    <div class="card-container">
+    <div class="certifications-grid">
 
-      <!-- CERTIFICATE 1 -->
-      <div class="card">
-        <h3>Certificate 1</h3>
-        <a class="btn" href="presentions/ppt1.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt1.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt1.pdf.jpg"
+                 alt="Certificate 1 preview">
+            <h3>IBM AI Fundamentals: Foundations for Understanding AI</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt1.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt1.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt1.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt1.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 2 -->
-      <div class="card">
-        <h3>Certificate 2</h3>
-        <a class="btn" href="presentions/ppt2.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt2.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt2.pdf.jpg"
+                 alt="Certificate 2 preview">
+            <h3>IBM AI Fundamentals: Language and Vision in AI</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt2.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt2.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt2.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt2.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 3 -->
-      <div class="card">
-        <h3>Certificate 3</h3>
-        <a class="btn" href="presentions/ppt3.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt3.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt3.pdf.jpg"
+                 alt="Certificate 3 preview">
+            <h3>AI Literacy</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt3.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt3.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt3.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt3.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 4 -->
-      <div class="card">
-        <h3>Certificate 4</h3>
-        <a class="btn" href="presentions/ppt4.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt4.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt4.pdf.jpg"
+                 alt="Certificate 4 preview">
+            <h3>AI-Enabled Applications for Customer Service</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt4.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt4.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt4.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt4.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 5 -->
-      <div class="card">
-        <h3>Certificate 5</h3>
-        <a class="btn" href="presentions/ppt5.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt5.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt5.pdf.jpg"
+                 alt="Certificate 5 preview">
+            <h3>Artificial Intelligence Fundamentals</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt5.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt5.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt5.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt5.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 6 -->
-      <div class="card">
-        <h3>Certificate 6</h3>
-        <a class="btn" href="presentions/ppt6.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt6.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt6.pdf.jpg"
+                 alt="Certificate 6 preview">
+            <h3>Craft Precise Prompts for AI Models</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt6.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt6.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt6.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt6.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 7 -->
-      <div class="card">
-        <h3>Certificate 7</h3>
-        <a class="btn" href="presentions/ppt7.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt7.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt7.pdf.jpg"
+                 alt="Certificate 7 preview">
+            <h3>Explore Emerging Tech</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt7.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt7.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt7.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt7.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 8 -->
-      <div class="card">
-        <h3>Certificate 8</h3>
-        <a class="btn" href="presentions/ppt8.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt8.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt8.pdf.jpg"
+                 alt="Certificate 8 preview">
+            <h3>Generative AI Essentials: Using LLMs to Work with Data</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt8.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt8.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt8.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt8.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 9 -->
-      <div class="card">
-        <h3>Certificate 9</h3>
-        <a class="btn" href="presentions/ppt9.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt9.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt9.pdf.jpg"
+                 alt="Certificate 9 preview">
+            <h3>Getting Started with Generative AI</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt9.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt9.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt9.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt9.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 10 -->
-      <div class="card">
-        <h3>Certificate 10</h3>
-        <a class="btn" href="presentions/ppt10.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt10.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt10.pdf.jpg"
+                 alt="Certificate 10 preview">
+            <h3>Make Agentic AI Work for You</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt10.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt10.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt10.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt10.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
-      <!-- CERTIFICATE 11 -->
-      <div class="card">
-        <h3>Certificate 11</h3>
-        <a class="btn" href="presentions/ppt11.pdf" target="_blank">View Certificate</a>
-        <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fdaisymathewv-web.github.io%2FDAISY-S-Portfolio%2Fpresentions%2Fppt11.pptx" target="_blank" rel="noopener">View PPT</a>
-      </div>
+        <div class="cert-card">
+            <img class="cert-preview"
+                 src="presentions/ppt11.pdf.jpg"
+                 alt="Certificate 11 preview">
+            <h3>Retrieval-Augmented Generation for Enhanced AI Outputs</h3>
+            <div class="cert-actions">
+                <a href="presentions/ppt11.pdf.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn cert-primary">View Certificate</a>
+                <a href="presentions/ppt11.pptx.pptx" target="_blank" rel="noopener noreferrer" class="cert-btn cert-secondary">View PPT</a>
+                <a href="presentions/ppt11.pdf.jpg"
+                   target="_blank" class="cert-btn cert-primary">
+                    View Certificate
+                </a>
+                <a href="presentions/ppt11.pptx.pptx"
+                   target="_blank" class="cert-btn cert-secondary">
+                    View PPT
+                </a>
+            </div>
+        </div>
 
     </div>
+</section>
 
-  </section>
+<!-- WEEKLY TASKS -->
+<section id="tasks">
+    <h2 class="section-title">Weekly Tasks & Activities</h2>
 
-  <!-- WEEKLY TASKS -->
+    <div class="tasks-grid">
 
-  <section id="tasks">
+        <div class="task-card">
+            <h3>Profile Development</h3>
+            <ul>
+                <li>Prepared my CV using Europass.</li>
+                <li>Created and updated my LinkedIn profile.</li>
+                <li>Created my GitHub profile.</li>
+                <li>Developed my personal portfolio website.</li>
+            </ul>
+        </div>
 
-    <h2 class="section-title">Weekly Tasks</h2>
+        <div class="task-card">
+            <h3>Job Preparation</h3>
+            <ul>
+                <li>Researched relevant job opportunities.</li>
+                <li>Prepared a professional cover letter.</li>
+                <li>Improved my professional profile.</li>
+            </ul>
+        </div>
 
-    <div class="card-container">
-
-      <div class="card">
-        <h3>Academic Activities</h3>
-        <p>
-          Practical activities, assignments and learning
-          completed during my studies.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Technical Skills</h3>
-        <p>
-          Developing skills in programming, computer systems,
-          web technologies and problem solving.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>My CV</h3>
-        <p>View or download my curriculum vitae.</p>
-
-        <a class="btn"
-           href="presentions/DAISY%20UPDATED%20CV%202026.pdf%20.pdf"
-           target="_blank">
-          View CV
-        </a>
-
-        <a class="btn"
-           href="presentions/DAISY%20UPDATED%20CV%202026.pdf%20.pdf"
-           download>
-          Download CV
-        </a>
-      </div>
+        <div class="task-card">
+            <h3>Technical Learning</h3>
+            <ul>
+                <li>Practised programming concepts.</li>
+                <li>Worked on web development.</li>
+                <li>Explored artificial intelligence.</li>
+                <li>Developed practical projects.</li>
+            </ul>
+        </div>
 
     </div>
+</section>
 
-  </section>
+<!-- DOCUMENTS -->
+<!-- CV AND COVER LETTER -->
+<section id="documents">
+    <h2 class="section-title">My Documents</h2>
 
-  <!-- CONTACT -->
+    <div class="tasks-grid">
 
-  <section id="contact" class="contact">
+        <div class="task-card">
+            <h3>My CV</h3>
+            <p>View my updated curriculum vitae and educational background.</p>
 
+            <p>
+                View my updated curriculum vitae
+                and educational background.
+            </p>
+            <a href="presentions/DAISY%20UPDATED%20CV%202026.pdf%20.pdf"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn">
+                View CV
+            </a>
+        </div>
+
+        <div class="task-card">
+            <h3>Cover Letter</h3>
+            <p>View my professional cover letter.</p>
+
+            <p>
+                View my professional cover letter.
+            </p>
+            <a href="presentions/cover%20letter.docx"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn">
+                View Cover Letter
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
     <h2 class="section-title">Contact Me</h2>
 
-    <p>
-      Email:
-      <a href="mailto:daisymathewv@gmail.com">
-        daisymathewv@gmail.com
-      </a>
-    </p>
+    <div class="contact-content">
 
-    <p>
-      GitHub:
-      <a href="https://github.com/daisymathewv-web"
-         target="_blank">
-        Visit My GitHub
-      </a>
-    </p>
+        <p>
+            Email:
+            <a href="mailto:daisymathewv@gmail.com">
+                daisymathewv@gmail.com
+            </a>
+        </p>
 
-    <p>
-      LinkedIn:
-      <a href="#" target="_blank">
-        Add your LinkedIn profile
-      </a>
-    </p>
+        <p>
+            GitHub:
+            <a href="https://github.com/daisymathewv-web"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit My GitHub
+            </a>
+        </p>
 
-  </section>
+        <p>
+            Portfolio:
+            <a href="https://github.com/daisymathewv-web"
+               target="_blank"
+               rel="noopener noreferrer">
+                My GitHub Profile
+            </a>
+        </p>
 
-  <!-- FOOTER -->
+    </div>
+</section>
 
-  <footer>
-    <p>© 2026 Daisy Mathew. All Rights Reserved.</p>
-  </footer>
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Daisy Mathew | Personal Portfolio</p>
+    <p>Designed with passion and creativity.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("active");
+}
+</script>
 
 </body>
 </html>
