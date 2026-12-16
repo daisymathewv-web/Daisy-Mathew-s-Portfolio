@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Daisy Mathew | Portfolio</title>
 
 <style>
@@ -68,7 +69,7 @@ nav a:hover {
 
 section {
   padding: 75px 8%;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 85px;
 }
 
 .container {
@@ -125,6 +126,7 @@ h1 span {
   margin: 5px 5px 5px 0;
   font-size: 13px;
   border: 1px solid var(--primary);
+  cursor: pointer;
 }
 
 .btn:hover {
@@ -501,11 +503,8 @@ footer {
 
     <div class="grid">
 
-      <!-- PROJECT 01: CAMPUSBITE LIVE -->
-
       <div class="card">
         <div class="project-number">PROJECT 01</div>
-
         <div class="live-label">● LIVE PROJECT</div>
 
         <h3>CampusBite – Food Ordering System</h3>
@@ -535,8 +534,6 @@ footer {
         </a>
       </div>
 
-      <!-- PROJECT 02: NOVAGROWTH -->
-
       <div class="card">
         <div class="project-number">PROJECT 02</div>
 
@@ -558,8 +555,6 @@ footer {
 
         <span class="skill-tag">In Development</span>
       </div>
-
-      <!-- PROJECT 03: PORTFOLIO -->
 
       <div class="card">
         <div class="project-number">PROJECT 03</div>
@@ -676,8 +671,7 @@ footer {
         </a>
 
         <a class="btn btn-outline"
-           id="downloadCV"
-           download>
+           id="downloadCV">
           Download CV
         </a>
       </div>
@@ -685,13 +679,22 @@ footer {
       <div class="panel">
         <h3>Cover Letter</h3>
 
-        <p>View or download my cover letter.</p>
+        <p>
+          View my cover letter online or download
+          the original Word document.
+        </p>
 
         <br>
 
         <a class="btn"
-           id="coverLetterLink"
-           download>
+           id="viewCoverLetter"
+           target="_blank"
+           rel="noopener">
+          View Cover Letter
+        </a>
+
+        <a class="btn btn-outline"
+           id="downloadCoverLetter">
           Download Cover Letter
         </a>
       </div>
@@ -757,6 +760,11 @@ footer {
 
 <script>
 
+// FILES ARE EXPECTED IN THE SAME FOLDER AS index.html
+
+const baseURL = window.location.href;
+
+
 // CERTIFICATES AND POWERPOINT PRESENTATIONS
 
 const certificateContainer =
@@ -764,11 +772,14 @@ const certificateContainer =
 
 for (let i = 1; i <= 11; i++) {
 
-  const certificateFile = `ppt${i}.pdf.jpg`;
-  const presentationFile = `ppt${i}.pptx.pptx`;
+  const certificateFile = `ppt${i}.jpg`;
+  const presentationFile = `ppt${i}.pptx`;
+
+  const certificateURL =
+    new URL(certificateFile, baseURL).href;
 
   const presentationURL =
-    new URL(presentationFile, window.location.href).href;
+    new URL(presentationFile, baseURL).href;
 
   const officeViewer =
     "https://view.officeapps.live.com/op/view.aspx?src=" +
@@ -779,11 +790,11 @@ for (let i = 1; i <= 11; i++) {
   card.className = "certificate-card";
 
   card.innerHTML = `
-    <a href="${certificateFile}"
+    <a href="${certificateURL}"
        target="_blank"
        rel="noopener">
       <img
-        src="${certificateFile}"
+        src="${certificateURL}"
         alt="Certificate ${i}"
         loading="lazy"
         onerror="this.alt='Certificate image not found';"
@@ -793,7 +804,7 @@ for (let i = 1; i <= 11; i++) {
     <h3>Certificate ${i}</h3>
 
     <a class="btn"
-       href="${certificateFile}"
+       href="${certificateURL}"
        target="_blank"
        rel="noopener">
        View Certificate
@@ -807,7 +818,7 @@ for (let i = 1; i <= 11; i++) {
     </a>
 
     <a class="btn btn-outline"
-       href="${presentationFile}"
+       href="${presentationURL}"
        download>
        Download PPT
     </a>
@@ -817,25 +828,37 @@ for (let i = 1; i <= 11; i++) {
 }
 
 
-// CV LINK
+// CV
 
 const cvFile = "DAISY UPDATED CV 2026.pdf .pdf";
-const cvURL = new URL(cvFile, window.location.href).href;
+
+const cvURL = new URL(cvFile, baseURL).href;
 
 document.getElementById("viewCV").href = cvURL;
 
 document.getElementById("downloadCV").href = cvURL;
+document.getElementById("downloadCV").download = cvFile;
 
 
-// COVER LETTER LINK
+// COVER LETTER
 
 const coverLetterFile = "cover letter.docx";
 
 const coverLetterURL =
-  new URL(coverLetterFile, window.location.href).href;
+  new URL(coverLetterFile, baseURL).href;
 
-document.getElementById("coverLetterLink").href =
+const coverLetterViewer =
+  "https://view.officeapps.live.com/op/view.aspx?src=" +
+  encodeURIComponent(coverLetterURL);
+
+document.getElementById("viewCoverLetter").href =
+  coverLetterViewer;
+
+document.getElementById("downloadCoverLetter").href =
   coverLetterURL;
+
+document.getElementById("downloadCoverLetter").download =
+  coverLetterFile;
 
 </script>
 
