@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Daisy Mathew's personal portfolio featuring projects, skills, certificates and presentations.">
-<title>Daisy Mathew | Portfolio</title>
+
+<title>Daisy Mathew | Personal Portfolio</title>
 
 <style>
 * {
@@ -14,316 +14,371 @@
     scroll-behavior: smooth;
 }
 
+:root {
+    --primary: #7556c9;
+    --secondary: #a58be8;
+    --light: #f5f1ff;
+    --dark: #25213a;
+    --text: #625e70;
+    --white: #ffffff;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f5f3ff;
-    color: #24213b;
-    line-height: 1.7;
+    background: #faf9fd;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
 }
 
 header {
-    background: #211d3b;
-    color: white;
+    width: 100%;
+    background: rgba(255,255,255,0.96);
     padding: 18px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 100;
-    flex-wrap: wrap;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
 }
 
 .logo {
     font-size: 23px;
     font-weight: bold;
-    color: #c9b8ff;
+    color: var(--primary);
 }
 
 nav {
     display: flex;
-    gap: 20px;
+    gap: 25px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
 }
 
 nav a:hover {
-    color: #c9b8ff;
+    color: var(--primary);
 }
 
-.menu-toggle {
+.menu-btn {
     display: none;
+    border: none;
+    background: none;
     font-size: 27px;
     cursor: pointer;
 }
 
 section {
-    padding: 75px 8%;
-    scroll-margin-top: 85px;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 32px;
-    color: #302956;
-    margin-bottom: 35px;
+    padding: 90px 8%;
+    scroll-margin-top: 65px;
 }
 
 .hero {
-    min-height: 85vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 40px;
-    background: linear-gradient(135deg, #e8e1ff, #f8f6ff);
+    background: linear-gradient(120deg, #f5f1ff, #ffffff);
+    padding-top: 130px;
 }
 
 .hero-content {
     max-width: 650px;
 }
 
-.hero h1 {
-    font-size: 48px;
-    color: #292344;
-    margin-bottom: 12px;
+.hero-tag {
+    color: var(--primary);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 14px;
 }
 
-.hero h2 {
-    font-size: 21px;
-    color: #7663ad;
-    margin-bottom: 18px;
+.hero h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--primary);
 }
 
 .hero p {
+    color: var(--text);
     font-size: 17px;
     margin-bottom: 25px;
 }
 
-.hero-avatar {
-    width: 220px;
-    height: 220px;
+.hero-image {
+    width: 300px;
+    height: 300px;
     border-radius: 50%;
-    background: #302956;
-    color: white;
+    background: linear-gradient(135deg, #d9cafa, #9e82e0);
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-size: 85px;
+    justify-content: center;
+    color: white;
+    font-size: 90px;
     font-weight: bold;
-    border: 8px solid #c9b8ff;
+    box-shadow: 0 15px 40px rgba(117,86,201,0.2);
     flex-shrink: 0;
 }
 
 .btn {
     display: inline-block;
-    padding: 11px 22px;
-    background: #55458d;
+    background: var(--primary);
     color: white;
+    padding: 12px 25px;
     border-radius: 7px;
-    text-decoration: none;
+    font-weight: bold;
     margin: 5px 5px 5px 0;
-    transition: .3s;
+    transition: 0.3s;
     border: none;
     cursor: pointer;
+    font-size: 14px;
 }
 
 .btn:hover {
-    background: #302956;
+    background: #5c3eaa;
     transform: translateY(-2px);
 }
 
 .btn-outline {
-    background: #e8e1ff;
-    color: #302956;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
 }
 
 .btn-outline:hover {
-    background: #c9b8ff;
-}
-
-.about-content {
-    max-width: 950px;
-    margin: auto;
-}
-
-.about-content p {
-    margin-bottom: 18px;
-    text-align: justify;
-}
-
-.about-content h3 {
-    color: #55458d;
-    margin: 22px 0 10px;
-}
-
-.skills-grid,
-.projects-grid,
-.certifications-grid,
-.tasks-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 22px;
-}
-
-.skill-card,
-.project-card,
-.task-card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(35,25,70,.08);
-    border-left: 5px solid #8e7ac5;
-}
-
-.skill-card h3,
-.project-card h3,
-.task-card h3 {
-    color: #302956;
-    margin-bottom: 12px;
-}
-
-.skill-card ul,
-.task-card ul {
-    padding-left: 20px;
-}
-
-.project-card p,
-.task-card p {
-    margin-bottom: 15px;
-}
-
-.project-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.project-card .project-actions {
-    margin-top: auto;
-    padding-top: 15px;
-}
-
-.project-status {
-    display: inline-block;
-    background: #eee9ff;
-    color: #55458d;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin-bottom: 12px;
-}
-
-.cert-card {
-    background: white;
-    padding: 23px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(35,25,70,.08);
-    border-top: 5px solid #8e7ac5;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-width: 0;
-}
-
-.cert-card h3 {
-    color: #302956;
-    font-size: 18px;
-    margin-bottom: 18px;
-}
-
-.cert-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 15px;
-}
-
-.cert-btn {
-    flex: 1 1 100px;
-    text-align: center;
-    padding: 9px 7px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.cert-primary {
-    background: #55458d;
+    background: var(--primary);
     color: white;
 }
 
-.cert-secondary {
-    background: #e8e1ff;
-    color: #302956;
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
 }
 
-.cert-btn:hover {
-    transform: translateY(-3px);
-    opacity: .85;
+.section-title h2 {
+    font-size: 34px;
+    color: var(--dark);
 }
 
-.cert-preview {
-    width: 100%;
-    max-height: 180px;
-    object-fit: contain;
-    margin-bottom: 12px;
-    border-radius: 6px;
-    background: #f5f3ff;
+.section-title span {
+    color: var(--primary);
 }
 
-.task-card:hover,
-.project-card:hover,
+.section-title p {
+    color: var(--text);
+    margin-top: 8px;
+}
+
+.about {
+    background: white;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: var(--text);
+    margin-bottom: 18px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.info-card {
+    padding: 25px;
+    background: var(--light);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.info-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.skills {
+    background: #faf9fd;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.skill-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    font-weight: bold;
+}
+
 .skill-card:hover {
     transform: translateY(-5px);
-    transition: .3s;
+    color: var(--primary);
+}
+
+.projects {
+    background: white;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.project-card, .document-card, .task-card {
+    background: white;
+    border-radius: 13px;
+    padding: 25px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.07);
+    border: 1px solid #eeeaf6;
+    transition: 0.3s;
+}
+
+.project-card:hover, .document-card:hover, .task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(117,86,201,0.12);
+}
+
+.project-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.project-card h3, .document-card h3, .task-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.project-card p, .document-card p, .task-card p {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.certificates {
+    background: #faf9fd;
+}
+
+.certificate-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    border: 1px solid #eeeaf6;
+}
+
+.certificate-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    background: #eee;
+}
+
+.certificate-info {
+    padding: 18px;
+}
+
+.certificate-info h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--dark);
+}
+
+.certificate-info .btn {
+    font-size: 12px;
+    padding: 9px 13px;
+}
+
+.documents {
+    background: white;
+}
+
+.document-card {
+    text-align: center;
+}
+
+.document-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.tasks {
+    background: #faf9fd;
+}
+
+.contact {
+    background: var(--light);
 }
 
 .contact-content {
+    max-width: 650px;
+    margin: auto;
     text-align: center;
 }
 
 .contact-content p {
-    margin: 10px 0;
-}
-
-.contact-content a {
-    color: #55458d;
-    text-decoration: none;
+    color: var(--text);
+    margin-bottom: 20px;
 }
 
 footer {
-    background: #211d3b;
+    background: var(--dark);
     color: white;
+    padding: 25px;
     text-align: center;
-    padding: 22px;
+    font-size: 14px;
 }
 
-.document-note {
-    font-size: 13px;
-    color: #7663ad;
-    margin-top: 12px;
+footer span {
+    color: #bda9f4;
 }
 
-@media (max-width: 768px) {
+@media(max-width: 850px) {
     header {
-        flex-wrap: wrap;
+        padding: 15px 5%;
     }
 
-    .menu-toggle {
+    .menu-btn {
         display: block;
     }
 
     nav {
         display: none;
-        flex-direction: column;
+        position: absolute;
+        top: 65px;
+        left: 0;
         width: 100%;
-        padding-top: 15px;
+        background: white;
+        flex-direction: column;
+        padding: 20px 7%;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+        gap: 18px;
     }
 
     nav.active {
@@ -333,25 +388,21 @@ footer {
     .hero {
         flex-direction: column-reverse;
         text-align: center;
-        padding-top: 55px;
+        justify-content: center;
     }
 
-    .hero h1 {
-        font-size: 36px;
+    .hero-image {
+        width: 190px;
+        height: 190px;
+        font-size: 65px;
     }
 
-    .hero-avatar {
-        width: 160px;
-        height: 160px;
-        font-size: 60px;
+    .info-grid {
+        grid-template-columns: 1fr;
     }
 
     section {
-        padding: 55px 6%;
-    }
-
-    .cert-btn {
-        font-size: 11px;
+        padding: 75px 6%;
     }
 }
 </style>
@@ -359,440 +410,355 @@ footer {
 
 <body>
 
-<!-- NAVIGATION -->
-
 <header>
-    <div class="logo">Daisy Mathew</div>
+    <div class="logo">Daisy.</div>
 
-    <button class="menu-toggle"
-            onclick="toggleMenu()"
-            aria-label="Toggle navigation"
-            aria-expanded="false"
-            id="menuButton">
-        ☰
-    </button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 
     <nav id="navbar">
-        <a href="#home" onclick="closeMenu()">Home</a>
-        <a href="#about" onclick="closeMenu()">About</a>
-        <a href="#skills" onclick="closeMenu()">Skills</a>
-        <a href="#projects" onclick="closeMenu()">Projects</a>
-        <a href="#certifications" onclick="closeMenu()">Certificates</a>
-        <a href="#tasks" onclick="closeMenu()">Tasks</a>
-        <a href="#documents" onclick="closeMenu()">Documents</a>
-        <a href="#contact" onclick="closeMenu()">Contact</a>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#documents">Documents</a>
+        <a href="#contact">Contact</a>
     </nav>
 </header>
 
 <!-- HOME -->
 
 <section class="hero" id="home">
-    <div class="hero-content">
-        <h1>Hi, I'm Daisy Mathew</h1>
 
-        <h2>Computer Systems Student | Tech Enthusiast | Developer</h2>
+    <div class="hero-content">
+        <div class="hero-tag">WELCOME TO MY PORTFOLIO</div>
+
+        <h1>Hello, I'm <span>Daisy Mathew</span></h1>
 
         <p>
-            Welcome to my personal portfolio!
-            I am passionate about technology, programming,
-            artificial intelligence and creative problem-solving.
-            This website showcases my academic journey,
-            technical skills, projects, certificates and achievements.
+            A passionate and motivated technology enthusiast interested
+            in software development, artificial intelligence and
+            creating useful digital solutions.
         </p>
 
-        <a href="#about" class="btn">Know More</a>
-        <a href="#projects" class="btn btn-outline">My Projects</a>
-        <a href="#contact" class="btn">Contact Me</a>
+        <a href="#projects" class="btn">Explore My Work</a>
+
+        <a href="#documents" class="btn btn-outline">View My CV</a>
+
+        <br><br>
+
+        <a href="https://github.com/daisymathewv-web"
+           target="_blank" class="btn btn-outline">
+            GitHub Profile
+        </a>
     </div>
 
-    <div class="hero-avatar">D</div>
+    <div class="hero-image">D</div>
+
 </section>
 
 <!-- ABOUT -->
 
-<section id="about">
-    <h2 class="section-title">About Me</h2>
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>About <span>Me</span></h2>
+        <p>Get to know more about me</p>
+    </div>
 
     <div class="about-content">
+
         <p>
-            Hello! I am Daisy Mathew, a passionate and enthusiastic
-            learner interested in technology, innovation and
-            personal development. I enjoy exploring new concepts
-            and improving my technical and creative skills.
+            Hello! I'm Daisy Mathew. I am interested in technology,
+            programming and digital innovation. I enjoy learning
+            new technologies and applying my knowledge through
+            practical projects.
         </p>
 
         <p>
-            I am currently studying Computer Systems in Latvia.
-            My academic journey has helped me develop an interest
-            in computer science, artificial intelligence,
-            software development and modern technologies.
+            My interests include web development, artificial
+            intelligence, software development and problem solving.
+            I am continuously improving my technical and
+            professional skills.
         </p>
 
-        <p>
-            I believe that learning is a continuous process.
-            I always try to gain new knowledge, improve my abilities
-            and apply what I learn through practical projects.
-        </p>
+        <div class="info-grid">
 
-        <h3>Education</h3>
-        <p>
-            Bachelor of Computer Systems
-            <br>
-            Riga Technical University, Latvia
-        </p>
+            <div class="info-card">
+                <h3>My Interest</h3>
+                <p>Software Development</p>
+            </div>
 
-        <h3>Career Goal</h3>
-        <p>
-            My goal is to build a successful career in the
-            technology field by developing strong technical
-            knowledge, gaining practical experience and
-            contributing to innovative solutions.
-        </p>
+            <div class="info-card">
+                <h3>My Focus</h3>
+                <p>AI and Web Technologies</p>
+            </div>
 
-        <h3>My Motto</h3>
-        <p>
-            "Keep learning, keep growing, and turn every
-            opportunity into a step towards success."
-        </p>
+            <div class="info-card">
+                <h3>My Goal</h3>
+                <p>Build Useful Digital Solutions</p>
+            </div>
+
+        </div>
+
     </div>
+
 </section>
 
 <!-- SKILLS -->
 
-<section id="skills">
-    <h2 class="section-title">My Technical Skills</h2>
+<section class="skills" id="skills">
+
+    <div class="section-title">
+        <h2>My <span>Skills</span></h2>
+        <p>Technologies and areas I am learning</p>
+    </div>
 
     <div class="skills-grid">
 
-        <div class="skill-card">
-            <h3>Programming</h3>
-            <ul>
-                <li>Python</li>
-                <li>Java</li>
-                <li>C Programming</li>
-            </ul>
-        </div>
-
-        <div class="skill-card">
-            <h3>Web Development</h3>
-            <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Django</li>
-                <li>Flask</li>
-            </ul>
-        </div>
-
-        <div class="skill-card">
-            <h3>Tools & Technologies</h3>
-            <ul>
-                <li>Visual Studio Code</li>
-                <li>Git and GitHub</li>
-                <li>MySQL / SQLite</li>
-                <li>Microsoft Office</li>
-            </ul>
-        </div>
-
-        <div class="skill-card">
-            <h3>Personal Skills</h3>
-            <ul>
-                <li>Communication</li>
-                <li>Problem Solving</li>
-                <li>Teamwork</li>
-                <li>Continuous Learning</li>
-            </ul>
-        </div>
+        <div class="skill-card">HTML</div>
+        <div class="skill-card">CSS</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">Python</div>
+        <div class="skill-card">Java</div>
+        <div class="skill-card">C Programming</div>
+        <div class="skill-card">Django</div>
+        <div class="skill-card">Artificial Intelligence</div>
+        <div class="skill-card">GitHub</div>
+        <div class="skill-card">Problem Solving</div>
 
     </div>
+
 </section>
 
 <!-- PROJECTS -->
 
-<section id="projects">
-    <h2 class="section-title">My Projects</h2>
+<section class="projects" id="projects">
 
-    <div class="projects-grid">
+    <div class="section-title">
+        <h2>My <span>Projects</span></h2>
+        <p>Some of my practical work and learning projects</p>
+    </div>
+
+    <div class="card-grid">
 
         <div class="project-card">
-            <span class="project-status">Live Project</span>
-
-            <h3>CampusBite - Food Ordering System</h3>
-
+            <div class="project-icon">🍔</div>
+            <h3>CampusBite</h3>
             <p>
-                CampusBite is a food ordering web application
-                designed to make the food ordering process
-                convenient and accessible.
-                The project uses a Python Flask backend,
-                HTML templates and a database.
+                A food ordering project designed to provide
+                a convenient way for students to explore and
+                order food.
             </p>
 
-            <div class="project-actions">
-                <a href="https://campusbite-9f7i.onrender.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">
-                    View Live Project →
-                </a>
+            <a href="https://campusbite-9f7i.onrender.com"
+               target="_blank" class="btn">
+                Live Project
+            </a>
 
-                <a href="https://github.com/daisymathewv-web/CampusBite"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-outline">
-                    View Source Code
-                </a>
-            </div>
+            <a href="https://github.com/daisymathewv-web"
+               target="_blank" class="btn btn-outline">
+                GitHub
+            </a>
         </div>
 
         <div class="project-card">
-            <span class="project-status">Portfolio</span>
-
-            <h3>Personal Portfolio Website</h3>
-
+            <div class="project-icon">💻</div>
+            <h3>Personal Portfolio</h3>
             <p>
-                A responsive personal portfolio website
-                created using HTML, CSS and JavaScript.
-                It showcases my education, skills,
-                projects, certificates and achievements.
+                A personal website showcasing my skills,
+                projects, certificates and professional
+                information.
             </p>
 
-            <div class="project-actions">
-                <a href="https://github.com/daisymathewv-web"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">
-                    View GitHub
-                </a>
-            </div>
+            <a href="https://github.com/daisymathewv-web/Daisy-Mathew-s-Portfolio"
+               target="_blank" class="btn">
+                Source Code
+            </a>
         </div>
 
         <div class="project-card">
-            <span class="project-status">Academic Project</span>
-
+            <div class="project-icon">🤖</div>
             <h3>AI Employee Approval System</h3>
-
             <p>
-                An AI-based project designed to support
-                employee approval processes.
-                It focuses on using intelligent technology
-                to improve workflow efficiency and simplify
-                decision-making.
+                A project concept focused on using AI
+                technologies to support employee approval
+                and workflow processes.
             </p>
-
-            <div class="project-actions">
-                <a href="#contact" class="btn">
-                    Ask About Project
-                </a>
-            </div>
         </div>
 
         <div class="project-card">
-            <span class="project-status">In Development</span>
-
-            <h3>NovaGrowth AI Marketing Agency</h3>
-
+            <div class="project-icon">🚀</div>
+            <h3>NovaGrowth AI Agency</h3>
             <p>
-                An autonomous AI marketing and business
-                growth agency project designed to explore
-                AI-powered marketing workflows, business
-                automation and intelligent customer support.
+                An AI marketing and business growth agency
+                project concept focused on digital solutions
+                and business automation.
             </p>
-
-            <div class="project-actions">
-                <a href="#contact" class="btn btn-outline">
-                    Project Information
-                </a>
-            </div>
         </div>
 
     </div>
+
 </section>
 
 <!-- CERTIFICATES AND PRESENTATIONS -->
 
-<section id="certifications">
-    <h2 class="section-title">
-        My Certifications & Presentations
-    </h2>
+<section class="certificates" id="certificates">
 
-    <p style="text-align:center; margin-bottom:30px;">
-        Explore my learning achievements, certificates
-        and PowerPoint presentations.
-    </p>
-
-    <div class="certifications-grid" id="certificateContainer">
-
-        <!-- Certificate cards are created automatically below -->
-
+    <div class="section-title">
+        <h2>Certificates & <span>Presentations</span></h2>
+        <p>My completed learning certificates and presentations</p>
     </div>
+
+    <div class="card-grid" id="certificateGrid"></div>
+
 </section>
 
 <!-- WEEKLY TASKS -->
 
-<section id="tasks">
-    <h2 class="section-title">Weekly Tasks & Activities</h2>
+<section class="tasks" id="tasks">
 
-    <div class="tasks-grid">
+    <div class="section-title">
+        <h2>Weekly <span>Tasks</span></h2>
+        <p>My learning activities and practical work</p>
+    </div>
+
+    <div class="card-grid">
 
         <div class="task-card">
-            <h3>Profile Development</h3>
-            <ul>
-                <li>Prepared my CV using Europass.</li>
-                <li>Created and updated my LinkedIn profile.</li>
-                <li>Created my GitHub profile.</li>
-                <li>Developed my personal portfolio website.</li>
-            </ul>
+            <h3>Programming Practice</h3>
+            <p>
+                Practising programming fundamentals,
+                problem solving and coding exercises.
+            </p>
         </div>
 
         <div class="task-card">
-            <h3>Job Preparation</h3>
-            <ul>
-                <li>Researched relevant job opportunities.</li>
-                <li>Prepared a professional cover letter.</li>
-                <li>Improved my professional profile.</li>
-            </ul>
+            <h3>Web Development</h3>
+            <p>
+                Learning HTML, CSS and JavaScript
+                through website development.
+            </p>
         </div>
 
         <div class="task-card">
-            <h3>Technical Learning</h3>
-            <ul>
-                <li>Practised programming concepts.</li>
-                <li>Worked on web development.</li>
-                <li>Explored artificial intelligence.</li>
-                <li>Developed practical projects.</li>
-            </ul>
+            <h3>AI Learning</h3>
+            <p>
+                Exploring artificial intelligence,
+                generative AI and related technologies.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Project Development</h3>
+            <p>
+                Building practical projects and improving
+                my development skills.
+            </p>
         </div>
 
     </div>
+
 </section>
 
-<!-- CV AND COVER LETTER -->
+<!-- DOCUMENTS -->
 
-<section id="documents">
-    <h2 class="section-title">My Documents</h2>
+<section class="documents" id="documents">
 
-    <div class="tasks-grid">
+    <div class="section-title">
+        <h2>My <span>Documents</span></h2>
+        <p>View and access my professional documents</p>
+    </div>
 
-        <div class="task-card">
+    <div class="card-grid">
+
+        <div class="document-card">
+            <div class="document-icon">📄</div>
             <h3>My CV</h3>
+            <p>View or download my updated CV.</p>
 
-            <p>
-                View my updated curriculum vitae
-                and educational background.
-            </p>
-
-            <a id="viewCV"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn">
+            <a id="viewCV" class="btn" target="_blank">
                 View CV
             </a>
 
-            <a id="downloadCV"
-               class="btn btn-outline">
+            <a id="downloadCV" class="btn btn-outline" download>
                 Download CV
             </a>
         </div>
 
-        <div class="task-card">
+        <div class="document-card">
+            <div class="document-icon">✉️</div>
             <h3>Cover Letter</h3>
+            <p>View or download my cover letter.</p>
 
-            <p>
-                View my professional cover letter
-                or download the Word document.
-            </p>
-
-            <a id="viewCoverLetter"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn">
+            <a id="viewCover" class="btn" target="_blank">
                 View Cover Letter
             </a>
 
-            <a id="downloadCoverLetter"
-               class="btn btn-outline">
-                Download Cover Letter
+            <a id="downloadCover" class="btn btn-outline" download>
+                Download
             </a>
-
-            <p class="document-note">
-                If online preview is unavailable, use Download Cover Letter.
-            </p>
         </div>
 
     </div>
+
 </section>
 
 <!-- CONTACT -->
 
-<section id="contact">
-    <h2 class="section-title">Contact Me</h2>
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Contact <span>Me</span></h2>
+        <p>Let's connect and communicate</p>
+    </div>
 
     <div class="contact-content">
 
         <p>
-            Email:
-            <a href="mailto:daisymathewv@gmail.com">
-                daisymathewv@gmail.com
-            </a>
+            Thank you for visiting my portfolio.
+            Feel free to contact me for opportunities,
+            collaborations or professional discussions.
         </p>
 
-        <p>
-            GitHub:
-            <a href="https://github.com/daisymathewv-web"
-               target="_blank"
-               rel="noopener noreferrer">
-                Visit My GitHub
-            </a>
-        </p>
+        <a href="mailto:daisymathew@gmail.com"
+           class="btn">
+            Email Me
+        </a>
 
-        <p>
-            Portfolio:
-            <a href="https://github.com/daisymathewv-web/Daisy-Mathew-s-Portfolio"
-               target="_blank"
-               rel="noopener noreferrer">
-                View Portfolio Repository
-            </a>
-        </p>
+        <a href="https://github.com/daisymathewv-web"
+           target="_blank" class="btn btn-outline">
+            GitHub
+        </a>
 
     </div>
+
 </section>
 
-<!-- FOOTER -->
-
 <footer>
-    <p>© 2026 Daisy Mathew | Personal Portfolio</p>
-    <p>Designed with passion and creativity.</p>
+    <p>© 2026 <span>Daisy Mathew</span>. All Rights Reserved.</p>
 </footer>
 
 <script>
 
 // MOBILE NAVIGATION
 
-function toggleMenu() {
-    const navbar = document.getElementById("navbar");
-    const button = document.getElementById("menuButton");
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
 
+menuBtn.addEventListener("click", function() {
     navbar.classList.toggle("active");
+});
 
-    button.setAttribute(
-        "aria-expanded",
-        navbar.classList.contains("active")
-    );
-}
-
-function closeMenu() {
-    document.getElementById("navbar").classList.remove("active");
-    document.getElementById("menuButton")
-        .setAttribute("aria-expanded", "false");
-}
+document.querySelectorAll("#navbar a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navbar.classList.remove("active");
+    });
+});
 
 
-// IMPORTANT:
-// All your files are in the SAME ROOT FOLDER as index.html.
-// Do not add "presentions/" before the filenames.
-
-
-// CERTIFICATE INFORMATION
+// CERTIFICATES AND PRESENTATIONS
 
 const certificateTitles = [
     "IBM AI Fundamentals: Foundations for Understanding AI",
@@ -808,20 +774,18 @@ const certificateTitles = [
     "Retrieval-Augmented Generation for Enhanced AI Outputs"
 ];
 
-const certificateContainer =
-    document.getElementById("certificateContainer");
+const certificateGrid =
+    document.getElementById("certificateGrid");
 
+certificateTitles.forEach(function(title, index) {
 
-// CREATE ALL 11 CERTIFICATE CARDS
+    const number = index + 1;
 
-for (let i = 1; i <= 11; i++) {
+    const imageFile = `ppt${number}.pdf.jpg`;
+    const presentationFile = `ppt${number}.pptx.pptx`;
 
-    const certificateFile = `ppt${i}.pdf.jpg`;
-    const presentationFile = `ppt${i}.pptx.pptx`;
-
-    // Files are beside index.html
-    const certificateURL = new URL(
-        certificateFile,
+    const imageURL = new URL(
+        imageFile,
         window.location.href
     ).href;
 
@@ -830,61 +794,53 @@ for (let i = 1; i <= 11; i++) {
         window.location.href
     ).href;
 
-    // Microsoft Office online viewer
-    const officeViewer =
+    const officeURL =
         "https://view.officeapps.live.com/op/view.aspx?src=" +
         encodeURIComponent(presentationURL);
 
     const card = document.createElement("div");
 
-    card.className = "cert-card";
+    card.className = "certificate-card";
 
     card.innerHTML = `
-
-        <a href="${certificateURL}"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="cert-preview"
-                 src="${certificateURL}"
-                 alt="Certificate ${i}"
+        <a href="${imageURL}" target="_blank">
+            <img src="${imageURL}"
+                 alt="${title}"
                  loading="lazy"
                  onerror="this.style.display='none'">
-
         </a>
 
-        <h3>${certificateTitles[i - 1]}</h3>
+        <div class="certificate-info">
 
-        <div class="cert-actions">
+            <h3>${number}. ${title}</h3>
 
-            <a href="${certificateURL}"
+            <a href="${imageURL}"
                target="_blank"
-               rel="noopener noreferrer"
-               class="cert-btn cert-primary">
-                View Certificate
+               class="btn">
+               View Certificate
             </a>
 
-            <a href="${officeViewer}"
+            <a href="${officeURL}"
                target="_blank"
-               rel="noopener noreferrer"
-               class="cert-btn cert-secondary">
-                View PPT
+               class="btn btn-outline">
+               View PPT
             </a>
 
             <a href="${presentationURL}"
-               download="Presentation-${i}.pptx"
-               class="cert-btn cert-secondary">
-                Download PPT
+               download
+               class="btn btn-outline">
+               Download PPT
             </a>
 
         </div>
     `;
 
-    certificateContainer.appendChild(card);
-}
+    certificateGrid.appendChild(card);
+
+});
 
 
-// CV FILE
+// CV
 
 const cvFile = "DAISY UPDATED CV 2026.pdf .pdf";
 
@@ -894,37 +850,24 @@ const cvURL = new URL(
 ).href;
 
 document.getElementById("viewCV").href = cvURL;
-
 document.getElementById("downloadCV").href = cvURL;
 
-document.getElementById("downloadCV").download =
-    "Daisy-Mathew-CV.pdf";
 
-
-// COVER LETTER FILE
+// COVER LETTER
 
 const coverLetterFile = "cover letter.docx";
 
-const coverLetterURL = new URL(
+const coverURL = new URL(
     coverLetterFile,
     window.location.href
 ).href;
 
-
-// Microsoft Office online viewer for DOCX
-
-const coverLetterViewer =
+const coverOfficeURL =
     "https://view.officeapps.live.com/op/view.aspx?src=" +
-    encodeURIComponent(coverLetterURL);
+    encodeURIComponent(coverURL);
 
-document.getElementById("viewCoverLetter").href =
-    coverLetterViewer;
-
-document.getElementById("downloadCoverLetter").href =
-    coverLetterURL;
-
-document.getElementById("downloadCoverLetter").download =
-    "Daisy-Mathew-Cover-Letter.docx";
+document.getElementById("viewCover").href = coverOfficeURL;
+document.getElementById("downloadCover").href = coverURL;
 
 </script>
 
