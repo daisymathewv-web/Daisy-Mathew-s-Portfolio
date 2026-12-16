@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Daisy Mathew | Portfolio</title>
+<title>Daisy Mathew | Computer Systems Portfolio</title>
 
 <style>
 :root {
@@ -32,9 +32,7 @@ body {
   line-height: 1.7;
 }
 
-a {
-  color: inherit;
-}
+a { color: inherit; }
 
 header {
   background: rgba(11,16,32,0.97);
@@ -69,9 +67,7 @@ nav a {
   transition: 0.3s;
 }
 
-nav a:hover {
-  color: var(--purple);
-}
+nav a:hover { color: var(--purple); }
 
 section {
   padding: 85px 8%;
@@ -87,13 +83,10 @@ section {
   min-height: 85vh;
   display: flex;
   align-items: center;
-  background:
-    radial-gradient(circle at 85% 30%, #302451 0, transparent 35%);
+  background: radial-gradient(circle at 85% 30%, #302451 0, transparent 35%);
 }
 
-.hero-content {
-  max-width: 850px;
-}
+.hero-content { max-width: 850px; }
 
 .tag {
   display: inline-block;
@@ -111,9 +104,7 @@ section {
   margin-bottom: 15px;
 }
 
-.hero h1 span {
-  color: var(--purple);
-}
+.hero h1 span { color: var(--purple); }
 
 .hero h2 {
   color: var(--blue);
@@ -153,9 +144,7 @@ section {
   color: var(--purple);
 }
 
-.btn-outline:hover {
-  background: #28203f;
-}
+.btn-outline:hover { background: #28203f; }
 
 .section-label {
   color: var(--purple);
@@ -188,9 +177,7 @@ section {
   margin-bottom: 12px;
 }
 
-.panel p {
-  color: var(--muted);
-}
+.panel p { color: var(--muted); }
 
 .about-grid {
   display: grid;
@@ -198,9 +185,7 @@ section {
   gap: 22px;
 }
 
-.info-list {
-  list-style: none;
-}
+.info-list { list-style: none; }
 
 .info-list li {
   padding: 9px 0;
@@ -208,9 +193,7 @@ section {
   color: var(--muted);
 }
 
-.info-list strong {
-  color: white;
-}
+.info-list strong { color: white; }
 
 .grid {
   display: grid;
@@ -307,9 +290,7 @@ section {
   padding-left: 24px;
 }
 
-.timeline-item {
-  margin-bottom: 28px;
-}
+.timeline-item { margin-bottom: 28px; }
 
 .timeline-item h3 {
   color: var(--purple);
@@ -317,9 +298,7 @@ section {
 }
 
 .timeline-item p,
-.timeline-item li {
-  color: var(--muted);
-}
+.timeline-item li { color: var(--muted); }
 
 .timeline-item ul {
   padding-left: 20px;
@@ -364,30 +343,20 @@ footer {
 }
 
 @media(max-width: 750px) {
-  header {
-    justify-content: center;
-  }
+  header { justify-content: center; }
 
   nav {
     justify-content: center;
     gap: 11px;
   }
 
-  section {
-    padding: 60px 6%;
-  }
+  section { padding: 60px 6%; }
 
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
+  .about-grid { grid-template-columns: 1fr; }
 
-  .hero {
-    min-height: 70vh;
-  }
+  .hero { min-height: 70vh; }
 
-  .section-title {
-    font-size: 29px;
-  }
+  .section-title { font-size: 29px; }
 }
 </style>
 </head>
@@ -395,7 +364,6 @@ footer {
 <body>
 
 <!-- NAVIGATION -->
-
 <header>
   <div class="logo">Daisy Mathew.</div>
 
@@ -411,7 +379,6 @@ footer {
 </header>
 
 <!-- HOME -->
-
 <section class="hero" id="home">
   <div class="container hero-content">
 
@@ -436,7 +403,6 @@ footer {
 </section>
 
 <!-- ABOUT -->
-
 <section id="about">
   <div class="container">
 
@@ -498,7 +464,6 @@ footer {
 </section>
 
 <!-- PROJECTS -->
-
 <section id="projects">
   <div class="container">
 
@@ -512,28 +477,54 @@ footer {
 
     <div class="grid">
 
+      <!-- PROJECT 1: CAMPUSBITE -->
       <div class="card">
         <div class="project-number">PROJECT 01</div>
 
-        <h3>CampusBite</h3>
+        <h3>CampusBite – College Canteen System</h3>
 
         <p>
-          A project folder in my portfolio repository.
-          Explore the available source files and development work.
+          A full-stack college canteen food ordering application
+          developed using Python Flask, HTML, CSS and SQLite.
+
+          Students can browse food items, add products to their
+          cart, place orders and track their orders. Administrators
+          can manage menus and orders.
         </p>
 
-        <span class="project-status">Project files</span>
+        <span class="project-status">Project Source Files</span>
 
         <br>
 
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Flask</span>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">SQLite</span>
+
+        <br><br>
+
+        <a class="btn"
+           href="CampusBite-Project-Source.zip"
+           download>
+          Download Project ZIP ↓
+        </a>
+
         <a class="btn btn-outline"
-           id="campusBiteLink"
+           id="campusBiteGitHub"
+           href="https://github.com/daisymathewv-web/Daisy-Mathew-s-Portfolio/tree/main/CampusBite"
            target="_blank"
            rel="noopener">
-          View Project Files ↗
+          View GitHub Source ↗
         </a>
+
+        <p style="font-size:12px; margin-top:12px;">
+          Note: The downloadable ZIP contains the project source.
+          Running the Flask application online requires backend hosting.
+        </p>
       </div>
 
+      <!-- PROJECT 2: NOVAGROWTH -->
       <div class="card">
         <div class="project-number">PROJECT 02</div>
 
@@ -554,6 +545,7 @@ footer {
         <span class="skill-tag">Web Development</span>
       </div>
 
+      <!-- PROJECT 3: PORTFOLIO -->
       <div class="card">
         <div class="project-number">PROJECT 03</div>
 
@@ -567,6 +559,7 @@ footer {
 
         <a class="btn btn-outline"
            id="portfolioSource"
+           href="https://github.com/daisymathewv-web/Daisy-Mathew-s-Portfolio"
            target="_blank"
            rel="noopener">
           View Source Code ↗
@@ -578,7 +571,6 @@ footer {
 </section>
 
 <!-- CERTIFICATES -->
-
 <section id="certifications">
   <div class="container">
 
@@ -597,7 +589,6 @@ footer {
 </section>
 
 <!-- WEEKLY TASKS -->
-
 <section id="weekly">
   <div class="container">
 
@@ -677,7 +668,6 @@ footer {
 </section>
 
 <!-- SKILLS -->
-
 <section id="skills">
   <div class="container">
 
@@ -698,7 +688,9 @@ footer {
       <span class="skill-tag">Java</span>
       <span class="skill-tag">C Programming</span>
       <span class="skill-tag">Django</span>
+      <span class="skill-tag">Flask</span>
       <span class="skill-tag">FastAPI</span>
+      <span class="skill-tag">SQLite</span>
       <span class="skill-tag">Git</span>
       <span class="skill-tag">GitHub</span>
       <span class="skill-tag">Computer Systems</span>
@@ -711,7 +703,6 @@ footer {
 </section>
 
 <!-- CONTACT -->
-
 <section id="contact">
   <div class="container">
 
@@ -759,23 +750,19 @@ footer {
 </section>
 
 <!-- FOOTER -->
-
 <footer>
   <p>© 2026 Daisy Mathew. All Rights Reserved.</p>
   <p>Designed and developed with HTML, CSS and JavaScript.</p>
 </footer>
 
 <!-- JAVASCRIPT -->
-
 <script>
 
-// Repository and website addresses
-// The repository name is taken from your GitHub screenshot.
+// --------------------------------------------------
+// GITHUB DETAILS
+// --------------------------------------------------
 
-const websiteURL = window.location.href.split("#")[0];
-
-const githubUser =
-  window.location.hostname.split(".")[0];
+const githubUser = "daisymathewv-web";
 
 const repositoryName = "Daisy-Mathew-s-Portfolio";
 
@@ -785,8 +772,9 @@ const repositoryURL =
 const githubProfile =
   `https://github.com/${githubUser}`;
 
-// All certificate and presentation files are
-// in the same folder as index.html.
+// --------------------------------------------------
+// CERTIFICATES AND POWERPOINT PRESENTATIONS
+// --------------------------------------------------
 
 const certificateContainer =
   document.getElementById("certificateContainer");
@@ -798,8 +786,10 @@ for (let i = 1; i <= 11; i++) {
 
   const certificateURL = certificateFile;
 
+  // Public website address for the PowerPoint viewer.
+  // Works after the files are uploaded to GitHub Pages.
   const presentationURL =
-    new URL(presentationFile, websiteURL).href;
+    new URL(presentationFile, window.location.href).href;
 
   const officeViewer =
     "https://view.officeapps.live.com/op/view.aspx?src=" +
@@ -846,36 +836,47 @@ for (let i = 1; i <= 11; i++) {
   certificateContainer.appendChild(card);
 }
 
-// CV file in the main repository folder
+// --------------------------------------------------
+// CV FILE
+// --------------------------------------------------
+
 const cvFile = "DAISY UPDATED CV 2026.pdf .pdf";
 
 const cvURL = new URL(
   cvFile,
-  websiteURL
+  window.location.href
 ).href;
 
-// Connect all CV buttons
 document.getElementById("heroCV").href = cvURL;
 document.getElementById("weeklyCV").href = cvURL;
 document.getElementById("contactCV").href = cvURL;
 
-// Cover letter file
+// --------------------------------------------------
+// COVER LETTER
+// --------------------------------------------------
+
 const coverLetterURL = new URL(
   "cover letter.docx",
-  websiteURL
+  window.location.href
 ).href;
 
 document.getElementById("coverLetter").href =
   coverLetterURL;
 
-// GitHub links
+// --------------------------------------------------
+// GITHUB LINKS
+// --------------------------------------------------
+
 document.getElementById("weeklyGitHub").href =
   githubProfile;
 
 document.getElementById("portfolioSource").href =
   repositoryURL;
 
-document.getElementById("campusBiteLink").href =
+// CampusBite source folder on GitHub.
+// Upload the CampusBite folder to the repository root
+// for this link to work.
+document.getElementById("campusBiteGitHub").href =
   repositoryURL + "/tree/main/CampusBite";
 
 </script>
