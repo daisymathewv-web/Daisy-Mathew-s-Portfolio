@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Menu{% endblock %}
+
+{% block content %}
+
+<!-- Menu Heading -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Today's Menu 🍴</h2>
+    <span class="badge bg-success fs-6">Fresh & Delicious</span>
+</div>
+
+<!-- Menu Items -->
+<div class="row g-4">
+
+    {% for item in items %}
+
+    <div class="col-md-4 col-lg-3">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body text-center">
+
+                <!-- Food Image / Emoji -->
+                <div class="display-4">
+                    {{ item.image }}
+                </div>
+
+                <!-- Food Name -->
+                <h5 class="mt-2">
+                    {{ item.name }}
+                </h5>
+
+                <!-- Food Category -->
+                <span class="badge bg-secondary">
+                    {{ item.category }}
+                </span>
+
+                <!-- Food Price -->
+                <p class="fs-5 mt-3 mb-3">
+                    ₹{{ "%.2f"|format(item.price) }}
+                </p>
+
+                <!-- Add to Cart -->
+                <form
+                    method="POST"
+                    action="{{ url_for('add_to_cart', item_id=item.id) }}"
+                >
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-cart-plus"></i>
+                        Add to Cart
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <h5>No menu items available right now.</h5>
+            <p class="mb-0">Please check back later!</p>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

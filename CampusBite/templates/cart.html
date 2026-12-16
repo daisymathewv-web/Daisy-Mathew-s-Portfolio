@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Cart{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Your Cart 🛒</h2>
+
+    {% if items %}
+
+    <div class="table-responsive">
+        <table class="table align-middle mt-3">
+
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in items %}
+                <tr>
+                    <td>
+                        {{ row.item.image }}
+                        {{ row.item.name }}
+                    </td>
+
+                    <td>₹{{ "%.2f"|format(row.item.price) }}</td>
+
+                    <td>{{ row.qty }}</td>
+
+                    <td>₹{{ "%.2f"|format(row.subtotal) }}</td>
+
+                    <td>
+                        <a
+                            href="{{ url_for('remove_from_cart', item_id=row.item.id) }}"
+                            class="btn btn-sm btn-outline-danger"
+                        >
+                            Remove
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <h4>
+            Total: ₹{{ "%.2f"|format(total) }}
+        </h4>
+
+        <form method="POST" action="{{ url_for('place_order') }}">
+            <button type="submit" class="btn btn-success btn-lg">
+                Place Order →
+            </button>
+        </form>
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info mt-3">
+        Your cart is empty.
+        <a href="{{ url_for('menu') }}" class="alert-link">
+            Browse menu
+        </a>
+    </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}

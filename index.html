@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Daisy Mathew | Computer Systems Portfolio</title>
+
+<style>
+:root {
+  --bg: #0b1020;
+  --surface: #121a2d;
+  --card: #172238;
+  --purple: #b69aff;
+  --blue: #82b8ff;
+  --text: #f3f4f8;
+  --muted: #aab4c8;
+  --border: #293650;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+}
+
+header {
+  background: rgba(11,16,32,0.96);
+  border-bottom: 1px solid var(--border);
+  padding: 17px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--purple);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--purple);
+}
+
+section {
+  padding: 85px 9%;
+  scroll-margin-top: 75px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.hero {
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.tag {
+  display: inline-block;
+  color: #b7d6ff;
+  background: #192b47;
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: var(--purple);
+}
+
+.hero h2 {
+  color: var(--blue);
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 680px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #8969c9;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 7px;
+  margin: 5px 5px 5px 0;
+  font-size: 14px;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #a187e5;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--purple);
+  color: var(--purple);
+}
+
+.btn-outline:hover {
+  background: #28203f;
+}
+
+.section-label {
+  color: var(--purple);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 34px;
+  margin-bottom: 25px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 750px;
+  margin-bottom: 30px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 25px;
+}
+
+.panel h3 {
+  color: var(--purple);
+  margin-bottom: 12px;
+}
+
+.panel p {
+  color: var(--muted);
+}
+
+.info-list {
+  list-style: none;
+}
+
+.info-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.info-list strong {
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple);
+}
+
+.card h3 {
+  color: var(--purple);
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.skill-tag {
+  display: inline-block;
+  background: #26334e;
+  color: #d3c3ff;
+  padding: 7px 13px;
+  border-radius: 5px;
+  margin: 5px;
+  font-size: 13px;
+}
+
+.timeline {
+  border-left: 2px solid var(--purple);
+  padding-left: 22px;
+}
+
+.timeline-item {
+  margin-bottom: 25px;
+}
+
+.timeline-item h3 {
+  color: var(--purple);
+}
+
+.timeline-item p {
+  color: var(--muted);
+}
+
+.certificate-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.certificate-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 7px;
+  margin-bottom: 13px;
+}
+
+.certificate-card h3 {
+  color: var(--purple);
+  margin-bottom: 10px;
+}
+
+.certificate-card .btn {
+  font-size: 12px;
+  padding: 8px 11px;
+}
+
+.project-number {
+  color: var(--blue);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #202b43;
+  color: var(--purple);
+}
+
+td {
+  color: var(--muted);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.contact-card {
+  background: var(--surface);
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.contact-card h3 {
+  color: var(--purple);
+  margin-bottom: 8px;
+}
+
+.contact-card a {
+  color: var(--blue);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: var(--surface);
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+@media(max-width: 750px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 70vh;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+  <div class="logo">Daisy Mathew.</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certificates</a>
+    <a href="#activities">Class Activities</a>
+    <a href="#projects">Projects</a>
+    <a href="#homework">Homework</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+
+    <div class="tag">Computer Systems Student · Latvia</div>
+
+    <h1>Hi, I'm <span>Daisy Mathew</span></h1>
+
+    <h2>Computer Systems Student | Aspiring Developer</h2>
+
+    <p>
+      Welcome to my personal portfolio. I am a Computer Systems
+      student interested in software development, artificial
+      intelligence, web technologies and programming.
+
+      I enjoy building practical projects, exploring new technologies
+      and improving my technical skills.
+    </p>
+
+    <a href="#projects" class="btn">View My Projects</a>
+
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container">
+
+    <div class="section-label">Introduction</div>
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-grid">
+
+      <div class="panel">
+        <h3>My Journey</h3>
+
+        <p>
+          I am currently pursuing a Bachelor's degree in
+          Computer Systems at Riga Technical University in Latvia.
+
+          I am interested in computer technology, programming,
+          web development and artificial intelligence.
+
+          My goal is to develop strong technical knowledge
+          through academic learning and practical experience.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Education</h3>
+
+        <ul class="info-list">
+          <li><strong>University:</strong> Riga Technical University</li>
+          <li><strong>Degree:</strong> BSc in Computer Systems</li>
+          <li><strong>Location:</strong> Latvia</li>
+          <li><strong>Study period:</strong> 2026–2029</li>
+          <li><strong>Interest:</strong> Software Development</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="container">
+
+    <div class="section-label">What I Learn</div>
+    <h2 class="section-title">Technical Skills</h2>
+
+    <p class="section-description">
+      Technologies and subjects I am learning and practising
+      through my university studies and projects.
+    </p>
+
+    <div class="panel">
+
+      <span class="skill-tag">HTML</span>
+      <span class="skill-tag">CSS</span>
+      <span class="skill-tag">JavaScript</span>
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">Java</span>
+      <span class="skill-tag">C Programming</span>
+      <span class="skill-tag">Django</span>
+      <span class="skill-tag">FastAPI</span>
+      <span class="skill-tag">Git</span>
+      <span class="skill-tag">GitHub</span>
+      <span class="skill-tag">Computer Systems</span>
+      <span class="skill-tag">Computer Networks</span>
+      <span class="skill-tag">Artificial Intelligence</span>
+      <span class="skill-tag">Problem Solving</span>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certifications">
+  <div class="container">
+
+    <div class="section-label">Achievements</div>
+    <h2 class="section-title">Certifications & Presentations</h2>
+
+    <p class="section-description">
+      Explore my 11 certificates and their corresponding
+      PowerPoint presentations.
+    </p>
+
+    <div class="grid" id="certificateContainer"></div>
+
+  </div>
+</section>
+
+<!-- CLASS ACTIVITIES -->
+
+<section id="activities">
+  <div class="container">
+
+    <div class="section-label">University Learning</div>
+    <h2 class="section-title">Class Activities</h2>
+
+    <p class="section-description">
+      Practical tasks, assignments and activities completed
+      during my Computer Systems studies.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Programming</h3>
+        <p>
+          Learning programming concepts, loops, methods,
+          arrays and problem-solving techniques.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Computer Architecture</h3>
+        <p>
+          Studying processor operations, instruction execution
+          and computer architecture concepts.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Computer Networks</h3>
+        <p>
+          Learning networking fundamentals and communication
+          between computer systems.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Physics & Mathematics</h3>
+        <p>
+          Practising mathematical calculations, vectors,
+          equations and physics problems.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="container">
+
+    <div class="section-label">My Work</div>
+    <h2 class="section-title">Projects</h2>
+
+    <p class="section-description">
+      Projects developed as part of my learning journey
+      and practical experience.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="project-number">PROJECT 01</div>
+        <h3>Personal Portfolio Website</h3>
+        <p>
+          A responsive personal portfolio built with HTML
+          and CSS to present my education, skills,
+          certificates and projects.
+        </p>
+        <a class="btn btn-outline"
+           href="https://github.com/daisymathewv-web"
+           target="_blank">
+          GitHub Profile
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="project-number">PROJECT 02</div>
+        <h3>NovaGrowth AI Agency</h3>
+        <p>
+          An AI-powered marketing and business growth agency
+          project focused on artificial intelligence,
+          business automation and digital solutions.
+        </p>
+        <span class="skill-tag">AI</span>
+        <span class="skill-tag">Automation</span>
+        <span class="skill-tag">Web Development</span>
+      </div>
+
+      <div class="card">
+        <div class="project-number">PROJECT 03</div>
+        <h3>Web Development Practice</h3>
+        <p>
+          Practical website development activities using
+          HTML, CSS and JavaScript.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOMEWORK -->
+
+<section id="homework">
+  <div class="container">
+
+    <div class="section-label">Academic Work</div>
+    <h2 class="section-title">Homework & Assignments</h2>
+
+    <p class="section-description">
+      A place to organize university homework, programming
+      exercises and assignment submissions.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Subject</th>
+            <th>Activity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td>Programming</td>
+            <td>Programming exercises</td>
+            <td>Learning</td>
+          </tr>
+
+          <tr>
+            <td>02</td>
+            <td>Computer Architecture</td>
+            <td>Instruction pipeline exercises</td>
+            <td>Learning</td>
+          </tr>
+
+          <tr>
+            <td>03</td>
+            <td>Computer Networks</td>
+            <td>Networking assignments</td>
+            <td>Learning</td>
+          </tr>
+
+          <tr>
+            <td>04</td>
+            <td>Web Development</td>
+            <td>HTML and CSS projects</td>
+            <td>Learning</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- CV -->
+
+<section id="cv">
+  <div class="container">
+
+    <div class="section-label">My Resume</div>
+    <h2 class="section-title">Curriculum Vitae</h2>
+
+    <div class="panel">
+      <h3>My CV</h3>
+
+      <p>
+        View or download my curriculum vitae to learn more
+        about my education, skills and experience.
+      </p>
+
+      <a class="btn" id="viewCV" target="_blank">
+        View CV
+      </a>
+
+      <a class="btn btn-outline" id="downloadCV" download>
+        Download CV
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's Connect</h2>
+
+    <p class="section-description">
+      Feel free to contact me for opportunities,
+      collaborations or professional connections.
+    </p>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <h3>Email</h3>
+        <a href="mailto:daisymathewv@gmail.com">
+          daisymathewv@gmail.com
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <h3>GitHub</h3>
+        <a href="https://github.com/daisymathewv-web"
+           target="_blank">
+          Visit My GitHub
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <h3>LinkedIn</h3>
+        <p>Connect with me professionally.</p>
+        <a href="mailto:daisymathewv@gmail.com">
+          Contact me for my profile
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <h3>Location</h3>
+        <p>Riga, Latvia</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>© 2026 Daisy Mathew. All Rights Reserved.</p>
+  <p>Designed and developed with HTML, CSS and JavaScript.</p>
+</footer>
+
+<!-- CERTIFICATE AND PRESENTATION LINKS -->
+
+<script>
+
+const websiteBase =
+"https://daisymathewv-web.github.io/DAISY-S-Portfolio/";
+
+const folder = "presentions/";
+
+const certificateContainer =
+document.getElementById("certificateContainer");
+
+for (let i = 1; i <= 11; i++) {
+
+  const certificateFile =
+  "ppt" + i + ".pdf.jpg";
+
+  const presentationFile =
+  "ppt" + i + ".pptx.pptx";
+
+  const certificateURL =
+  folder + certificateFile;
+
+  const presentationURL =
+  websiteBase + folder + presentationFile;
+
+  const officeViewer =
+  "https://view.officeapps.live.com/op/view.aspx?src="
+  + encodeURIComponent(presentationURL);
+
+  const card = document.createElement("div");
+
+  card.className = "certificate-card";
+
+  card.innerHTML = `
+    <a href="${certificateURL}" target="_blank">
+      <img
+        src="${certificateURL}"
+        alt="Certificate ${i}"
+        loading="lazy"
+      >
+    </a>
+
+    <h3>Certificate ${i}</h3>
+
+    <a class="btn"
+       href="${certificateURL}"
+       target="_blank">
+       View Certificate
+    </a>
+
+    <a class="btn btn-outline"
+       href="${officeViewer}"
+       target="_blank"
+       rel="noopener">
+       View PPT
+    </a>
+  `;
+
+  certificateContainer.appendChild(card);
+}
+
+// CV LINKS
+
+const cvFile =
+"DAISY UPDATED CV 2026.pdf .pdf";
+
+const cvURL =
+folder + cvFile;
+
+document.getElementById("viewCV").href = cvURL;
+
+document.getElementById("downloadCV").href = cvURL;
+
+</script>
+
+</body>
+</html>

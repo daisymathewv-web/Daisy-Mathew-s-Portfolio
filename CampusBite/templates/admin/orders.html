@@ -1,0 +1,70 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}Manage Orders{% endblock %}
+
+{% block content %}
+
+<h2>Live Orders ⚡</h2>
+<p class="text-muted">Refresh the page or use auto-refresh to see new orders.</p>
+
+<table class="table table-hover mt-3 align-middle">
+    <thead>
+        <tr>
+            <th>Token</th>
+            <th>Student</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for o in orders %}
+        <tr>
+            <td><strong>#{{ o.token }}</strong></td>
+
+            <td>{{ o.student.name }}</td>
+
+            <td>
+                {% for i in o.items %}
+                    {{ i.item_name }} × {{ i.qty }}<br>
+                {% endfor %}
+            </td>
+
+            <td>₹{{ o.total }}</td>
+
+            <td>
+                {% if o.status == 'Preparing' %}
+                    <span class="badge bg-warning text-dark">Preparing</span>
+                {% elif o.status == 'Ready' %}
+                    <span class="badge bg-success">Ready</span>
+                {% else %}
+                    <span class="badge bg-secondary">Picked</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="{{ url_for('update_status', order_id=o.id, status='Preparing') }}"
+                   class="btn btn-sm btn-outline-warning">Preparing</a>
+
+                <a href="{{ url_for('update_status', order_id=o.id, status='Ready') }}"
+                   class="btn btn-sm btn-outline-success">Ready</a>
+
+                <a href="{{ url_for('update_status', order_id=o.id, status='Picked') }}"
+                   class="btn btn-sm btn-outline-secondary">Picked</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    setTimeout(() => location.reload(), 8000);
+</script>
+{% endblock %}
+```

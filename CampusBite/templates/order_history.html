@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>My Orders 📜</h2>
+
+    {% if orders %}
+
+    <div class="table-responsive">
+        <table class="table table-hover mt-3">
+
+            <thead>
+                <tr>
+                    <th>Token</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for o in orders %}
+
+                <tr>
+                    <td>#{{ o.token }}</td>
+
+                    <td>{{ o.items|length }} item(s)</td>
+
+                    <td>₹{{ o.total }}</td>
+
+                    <td>
+                        {% if o.status == 'Preparing' %}
+                            <span class="badge bg-warning text-dark">
+                                🍳 Preparing
+                            </span>
+                        {% elif o.status == 'Ready' %}
+                            <span class="badge bg-success">
+                                ✅ Ready
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                Picked Up
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ o.created_at.strftime('%d %b %H:%M') }}
+                    </td>
+
+                    <td>
+                        <a
+                            href="{{ url_for('order_status', order_id=o.id) }}"
+                            class="btn btn-sm btn-outline-primary"
+                        >
+                            View Status
+                        </a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info mt-3">
+        No orders yet.
+        <a href="{{ url_for('menu') }}" class="alert-link">
+            Order now
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

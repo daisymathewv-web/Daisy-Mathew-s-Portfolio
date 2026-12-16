@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<h2>My Orders 📜</h2>
+{% if orders %}
+<table class="table table-hover mt-3">
+  <thead><tr><th>Token</th><th>Items</th><th>Total</th><th>Status</th><th>Time</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr onclick="window.location = this.dataset.href" data-href="{{ url_for('order_status', order_id=o.id) }}" style="cursor:pointer">
+      <td>#{{ o.token }}</td>
+      <td>{{ o.items|length }} item(s)</td>
+      <td>₹{{ o.total }}</td>
+      <td>
+        {% if o.status == 'Preparing' %}<span class="badge bg-warning text-dark">Preparing</span>
+        {% elif o.status == 'Ready' %}<span class="badge bg-success">Ready</span>
+        {% else %}<span class="badge bg-secondary">Picked</span>{% endif %}
+      </td>
+      <td>{{ o.created_at.strftime('%d %b %H:%M') }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted">No orders yet. <a href="{{ url_for('menu') }}">Order now</a></p>
+{% endif %}
+{% endblock %}

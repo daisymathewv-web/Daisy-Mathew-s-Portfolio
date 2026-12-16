@@ -1,0 +1,79 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}Manage Menu{% endblock %}
+
+{% block content %}
+
+<h2>Menu Management 🍽️</h2>
+
+<div class="card p-4 shadow-sm mt-3">
+    <h5>Add New Item</h5>
+
+    <form method="POST" class="row g-2">
+        <div class="col-md-3">
+            <input name="name" class="form-control" placeholder="Name" required>
+        </div>
+
+        <div class="col-md-2">
+            <input name="price" type="number" step="0.5" class="form-control" placeholder="Price" required>
+        </div>
+
+        <div class="col-md-2">
+            <input name="category" class="form-control" placeholder="Category" required>
+        </div>
+
+        <div class="col-md-2">
+            <input name="image" class="form-control" placeholder="Emoji 🍔" value="🍽️">
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Add Item</button>
+        </div>
+    </form>
+</div>
+
+<table class="table mt-4 align-middle">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Available</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td class="fs-4">{{ item.image }}</td>
+
+            <td>{{ item.name }}</td>
+
+            <td>{{ item.category }}</td>
+
+            <td>₹{{ item.price }}</td>
+
+            <td>
+                {% if item.available %}
+                    <span class="badge bg-success">Yes</span>
+                {% else %}
+                    <span class="badge bg-secondary">No</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="{{ url_for('admin_toggle_item', item_id=item.id) }}"
+                   class="btn btn-sm btn-outline-warning">
+                    Toggle Availability
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+```

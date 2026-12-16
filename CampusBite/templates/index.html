@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="text-center py-5">
+
+    <h1 class="display-3 fw-bold">
+        Skip the Queue 🚀
+    </h1>
+
+    <p class="lead">
+        Pre-order from your college canteen.
+        Get a token. Pick up when it's ready.
+    </p>
+
+    <a href="{{ url_for('register') }}"
+       class="btn btn-primary btn-lg me-2">
+        Get Started
+    </a>
+
+    <a href="{{ url_for('login') }}"
+       class="btn btn-outline-primary btn-lg">
+        Login
+    </a>
+
+</div>
+
+<!-- Features Section -->
+<div class="row g-4 mt-4">
+
+    <!-- Feature 1 -->
+    <div class="col-md-4">
+
+        <div class="card h-100 text-center p-4 shadow-sm">
+
+            <div class="fs-1">📱</div>
+
+            <h5>Order from anywhere</h5>
+
+            <p>
+                Browse the live menu before the break.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="col-md-4">
+
+        <div class="card h-100 text-center p-4 shadow-sm">
+
+            <div class="fs-1">🎫</div>
+
+            <h5>Get a token</h5>
+
+            <p>
+                Pick up without waiting in line.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="col-md-4">
+
+        <div class="card h-100 text-center p-4 shadow-sm">
+
+            <div class="fs-1">⚡</div>
+
+            <h5>Real-time tracking</h5>
+
+            <p>
+                Watch your order go from Preparing to Ready.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
