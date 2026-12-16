@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -250,23 +249,6 @@ section {
   font-size: 13px;
 }
 
-.timeline {
-  border-left: 2px solid var(--purple);
-  padding-left: 22px;
-}
-
-.timeline-item {
-  margin-bottom: 25px;
-}
-
-.timeline-item h3 {
-  color: var(--purple);
-}
-
-.timeline-item p {
-  color: var(--muted);
-}
-
 .certificate-card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -400,6 +382,7 @@ footer {
     <a href="#activities">Class Activities</a>
     <a href="#projects">Projects</a>
     <a href="#homework">Homework</a>
+    <a href="#cv">CV</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -425,7 +408,6 @@ footer {
     </p>
 
     <a href="#projects" class="btn">View My Projects</a>
-
     <a href="#contact" class="btn btn-outline">Contact Me</a>
 
   </div>
@@ -598,9 +580,11 @@ footer {
           and CSS to present my education, skills,
           certificates and projects.
         </p>
+
         <a class="btn btn-outline"
            href="https://github.com/daisymathewv-web"
-           target="_blank">
+           target="_blank"
+           rel="noopener">
           GitHub Profile
         </a>
       </div>
@@ -613,6 +597,7 @@ footer {
           project focused on artificial intelligence,
           business automation and digital solutions.
         </p>
+
         <span class="skill-tag">AI</span>
         <span class="skill-tag">Automation</span>
         <span class="skill-tag">Web Development</span>
@@ -706,7 +691,7 @@ footer {
         about my education, skills and experience.
       </p>
 
-      <a class="btn" id="viewCV" target="_blank">
+      <a class="btn" id="viewCV" target="_blank" rel="noopener">
         View CV
       </a>
 
@@ -743,7 +728,8 @@ footer {
       <div class="contact-card">
         <h3>GitHub</h3>
         <a href="https://github.com/daisymathewv-web"
-           target="_blank">
+           target="_blank"
+           rel="noopener">
           Visit My GitHub
         </a>
       </div>
@@ -772,42 +758,35 @@ footer {
   <p>Designed and developed with HTML, CSS and JavaScript.</p>
 </footer>
 
-<!-- CERTIFICATE AND PRESENTATION LINKS -->
+<!-- CERTIFICATE, PPT AND CV LINKS -->
 
 <script>
 
-const websiteBase =
-"https://daisymathewv-web.github.io/DAISY-S-Portfolio/";
-
-const folder = "presentions/";
+// All files are in the same folder as index.html.
 
 const certificateContainer =
-document.getElementById("certificateContainer");
+  document.getElementById("certificateContainer");
 
 for (let i = 1; i <= 11; i++) {
 
-  const certificateFile =
-  "ppt" + i + ".pdf.jpg";
+  const certificateFile = `ppt${i}.pdf.jpg`;
+  const presentationFile = `ppt${i}.pptx.pptx`;
 
-  const presentationFile =
-  "ppt" + i + ".pptx.pptx";
-
-  const certificateURL =
-  folder + certificateFile;
+  const certificateURL = certificateFile;
 
   const presentationURL =
-  websiteBase + folder + presentationFile;
+    new URL(presentationFile, window.location.href).href;
 
   const officeViewer =
-  "https://view.officeapps.live.com/op/view.aspx?src="
-  + encodeURIComponent(presentationURL);
+    "https://view.officeapps.live.com/op/view.aspx?src=" +
+    encodeURIComponent(presentationURL);
 
   const card = document.createElement("div");
 
   card.className = "certificate-card";
 
   card.innerHTML = `
-    <a href="${certificateURL}" target="_blank">
+    <a href="${certificateURL}" target="_blank" rel="noopener">
       <img
         src="${certificateURL}"
         alt="Certificate ${i}"
@@ -819,7 +798,8 @@ for (let i = 1; i <= 11; i++) {
 
     <a class="btn"
        href="${certificateURL}"
-       target="_blank">
+       target="_blank"
+       rel="noopener">
        View Certificate
     </a>
 
@@ -834,13 +814,14 @@ for (let i = 1; i <= 11; i++) {
   certificateContainer.appendChild(card);
 }
 
-// CV LINKS
+// CV LINK
 
-const cvFile =
-"DAISY UPDATED CV 2026.pdf .pdf";
+const cvFile = "DAISY UPDATED CV 2026.pdf .pdf";
 
-const cvURL =
-folder + cvFile;
+const cvURL = new URL(
+  cvFile,
+  window.location.href
+).href;
 
 document.getElementById("viewCV").href = cvURL;
 
