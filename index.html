@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Daisy Mathew | Computer Systems Portfolio</title>
+<title>Daisy Mathew | Portfolio</title>
 
 <style>
 :root {
@@ -37,9 +37,9 @@ a {
 }
 
 header {
-  background: rgba(11,16,32,0.96);
+  background: rgba(11,16,32,0.97);
   border-bottom: 1px solid var(--border);
-  padding: 17px 8%;
+  padding: 17px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -59,7 +59,7 @@ header {
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 17px;
 }
 
 nav a {
@@ -74,7 +74,7 @@ nav a:hover {
 }
 
 section {
-  padding: 85px 9%;
+  padding: 85px 8%;
   scroll-margin-top: 75px;
 }
 
@@ -84,13 +84,15 @@ section {
 }
 
 .hero {
-  min-height: 82vh;
+  min-height: 85vh;
   display: flex;
   align-items: center;
+  background:
+    radial-gradient(circle at 85% 30%, #302451 0, transparent 35%);
 }
 
 .hero-content {
-  max-width: 800px;
+  max-width: 850px;
 }
 
 .tag {
@@ -104,9 +106,9 @@ section {
 }
 
 .hero h1 {
-  font-size: clamp(38px, 6vw, 65px);
+  font-size: clamp(40px, 6vw, 68px);
   line-height: 1.2;
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
 .hero h1 span {
@@ -122,7 +124,7 @@ section {
 .hero p {
   color: var(--muted);
   font-size: 17px;
-  max-width: 680px;
+  max-width: 700px;
   margin-bottom: 25px;
 }
 
@@ -131,12 +133,12 @@ section {
   text-decoration: none;
   background: #8969c9;
   color: white;
-  padding: 11px 20px;
+  padding: 11px 19px;
   border-radius: 7px;
-  margin: 5px 5px 5px 0;
+  margin: 6px 6px 6px 0;
   font-size: 14px;
   transition: 0.3s;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
 }
 
@@ -147,7 +149,7 @@ section {
 
 .btn-outline {
   background: transparent;
-  border: 1px solid var(--purple);
+  border-color: var(--purple);
   color: var(--purple);
 }
 
@@ -164,27 +166,21 @@ section {
 }
 
 .section-title {
-  font-size: 34px;
-  margin-bottom: 25px;
+  font-size: 36px;
+  margin-bottom: 12px;
 }
 
 .section-description {
   color: var(--muted);
-  max-width: 750px;
-  margin-bottom: 30px;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 25px;
+  max-width: 760px;
+  margin-bottom: 32px;
 }
 
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 13px;
-  padding: 25px;
+  padding: 26px;
 }
 
 .panel h3 {
@@ -196,12 +192,18 @@ section {
   color: var(--muted);
 }
 
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+}
+
 .info-list {
   list-style: none;
 }
 
 .info-list li {
-  padding: 8px 0;
+  padding: 9px 0;
   border-bottom: 1px solid var(--border);
   color: var(--muted);
 }
@@ -212,14 +214,14 @@ section {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
   gap: 20px;
 }
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  padding: 23px;
+  padding: 24px;
   border-radius: 12px;
   transition: 0.3s;
 }
@@ -237,13 +239,31 @@ section {
 .card p {
   color: var(--muted);
   font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.project-number {
+  color: var(--blue);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.project-status {
+  display: inline-block;
+  color: #c8b7ff;
+  background: #30264b;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin: 5px 0;
 }
 
 .skill-tag {
   display: inline-block;
   background: #26334e;
   color: #d3c3ff;
-  padding: 7px 13px;
+  padding: 7px 12px;
   border-radius: 5px;
   margin: 5px;
   font-size: 13px;
@@ -255,13 +275,19 @@ section {
   padding: 15px;
   border-radius: 12px;
   overflow: hidden;
+  transition: 0.3s;
+}
+
+.certificate-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
 }
 
 .certificate-card img {
   width: 100%;
   height: 190px;
   object-fit: contain;
-  background: #fff;
+  background: white;
   border-radius: 7px;
   margin-bottom: 13px;
 }
@@ -276,38 +302,28 @@ section {
   padding: 8px 11px;
 }
 
-.project-number {
-  color: var(--blue);
-  font-size: 12px;
-  margin-bottom: 10px;
+.timeline {
+  border-left: 2px solid var(--purple);
+  padding-left: 24px;
 }
 
-.table-wrap {
-  overflow-x: auto;
+.timeline-item {
+  margin-bottom: 28px;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 550px;
-  background: var(--surface);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-th, td {
-  padding: 15px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-}
-
-th {
-  background: #202b43;
+.timeline-item h3 {
   color: var(--purple);
+  margin-bottom: 8px;
 }
 
-td {
+.timeline-item p,
+.timeline-item li {
   color: var(--muted);
+}
+
+.timeline-item ul {
+  padding-left: 20px;
+  margin-bottom: 10px;
 }
 
 .contact-grid {
@@ -328,10 +344,15 @@ td {
   margin-bottom: 8px;
 }
 
+.contact-card p,
+.contact-card a {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 .contact-card a {
   color: var(--blue);
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 
 footer {
@@ -349,7 +370,7 @@ footer {
 
   nav {
     justify-content: center;
-    gap: 12px;
+    gap: 11px;
   }
 
   section {
@@ -362,6 +383,10 @@ footer {
 
   .hero {
     min-height: 70vh;
+  }
+
+  .section-title {
+    font-size: 29px;
   }
 }
 </style>
@@ -377,12 +402,10 @@ footer {
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#certifications">Certificates</a>
-    <a href="#activities">Class Activities</a>
     <a href="#projects">Projects</a>
-    <a href="#homework">Homework</a>
-    <a href="#cv">CV</a>
+    <a href="#certifications">Certificates</a>
+    <a href="#weekly">Weekly Tasks</a>
+    <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -392,23 +415,22 @@ footer {
 <section class="hero" id="home">
   <div class="container hero-content">
 
-    <div class="tag">Computer Systems Student · Latvia</div>
+    <div class="tag">Welcome to my portfolio</div>
 
     <h1>Hi, I'm <span>Daisy Mathew</span></h1>
 
     <h2>Computer Systems Student | Aspiring Developer</h2>
 
     <p>
-      Welcome to my personal portfolio. I am a Computer Systems
-      student interested in software development, artificial
-      intelligence, web technologies and programming.
-
-      I enjoy building practical projects, exploring new technologies
-      and improving my technical skills.
+      I am passionate about computer systems, software development,
+      artificial intelligence and technology. I enjoy learning
+      programming, building practical projects and developing
+      solutions through continuous learning.
     </p>
 
-    <a href="#projects" class="btn">View My Projects</a>
+    <a href="#projects" class="btn">Explore My Work</a>
     <a href="#contact" class="btn btn-outline">Contact Me</a>
+    <a href="#" class="btn" id="heroCV">View My CV ↗</a>
 
   </div>
 </section>
@@ -418,23 +440,44 @@ footer {
 <section id="about">
   <div class="container">
 
-    <div class="section-label">Introduction</div>
+    <div class="section-label">Get to know me</div>
     <h2 class="section-title">About Me</h2>
+
+    <p class="section-description">
+      My education, interests and career goals.
+    </p>
 
     <div class="about-grid">
 
       <div class="panel">
-        <h3>My Journey</h3>
+        <h3>My Background</h3>
 
         <p>
-          I am currently pursuing a Bachelor's degree in
-          Computer Systems at Riga Technical University in Latvia.
+          Hello! I'm Daisy Mathew, a Computer Systems student
+          at Riga Technical University in Latvia.
 
-          I am interested in computer technology, programming,
-          web development and artificial intelligence.
+          I am interested in programming, web development,
+          computer technology and Artificial Intelligence.
 
-          My goal is to develop strong technical knowledge
-          through academic learning and practical experience.
+          Through my university studies and personal projects,
+          I am developing my technical knowledge and learning
+          how to apply programming concepts to practical tasks.
+
+          I enjoy exploring new technologies, solving problems
+          and improving my skills through hands-on experience.
+        </p>
+
+        <br>
+
+        <h3>My Career Goal</h3>
+
+        <p>
+          My goal is to strengthen my technical and professional
+          skills, gain practical experience and build a career
+          in software development and emerging technologies.
+
+          I believe in continuous learning, creativity and
+          developing useful solutions through technology.
         </p>
       </div>
 
@@ -446,11 +489,190 @@ footer {
           <li><strong>Degree:</strong> BSc in Computer Systems</li>
           <li><strong>Location:</strong> Latvia</li>
           <li><strong>Study period:</strong> 2026–2029</li>
-          <li><strong>Interest:</strong> Software Development</li>
+          <li><strong>Focus:</strong> Computer Systems</li>
         </ul>
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="container">
+
+    <div class="section-label">What I have been building</div>
+    <h2 class="section-title">My Projects</h2>
+
+    <p class="section-description">
+      Practical work demonstrating my interest in programming,
+      web development, AI and technology.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="project-number">PROJECT 01</div>
+
+        <h3>CampusBite</h3>
+
+        <p>
+          A project folder in my portfolio repository.
+          Explore the available source files and development work.
+        </p>
+
+        <span class="project-status">Project files</span>
+
+        <br>
+
+        <a class="btn btn-outline"
+           id="campusBiteLink"
+           target="_blank"
+           rel="noopener">
+          View Project Files ↗
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="project-number">PROJECT 02</div>
+
+        <h3>NovaGrowth AI Agency</h3>
+
+        <p>
+          An AI-powered marketing and business growth agency
+          project focused on artificial intelligence,
+          business automation and digital solutions.
+        </p>
+
+        <span class="project-status">In Development</span>
+
+        <br>
+
+        <span class="skill-tag">AI</span>
+        <span class="skill-tag">Automation</span>
+        <span class="skill-tag">Web Development</span>
+      </div>
+
+      <div class="card">
+        <div class="project-number">PROJECT 03</div>
+
+        <h3>Personal Portfolio Website</h3>
+
+        <p>
+          A responsive portfolio website developed using
+          HTML, CSS and JavaScript to showcase my education,
+          skills, certificates and projects.
+        </p>
+
+        <a class="btn btn-outline"
+           id="portfolioSource"
+           target="_blank"
+           rel="noopener">
+          View Source Code ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certifications">
+  <div class="container">
+
+    <div class="section-label">Learning achievements</div>
+    <h2 class="section-title">My Certifications</h2>
+
+    <p class="section-description">
+      Explore my 11 certificates and their corresponding
+      PowerPoint presentations. Select the buttons to view
+      each certificate or presentation.
+    </p>
+
+    <div class="grid" id="certificateContainer"></div>
+
+  </div>
+</section>
+
+<!-- WEEKLY TASKS -->
+
+<section id="weekly">
+  <div class="container">
+
+    <div class="section-label">Progress journal</div>
+    <h2 class="section-title">Weekly Learning Tasks</h2>
+
+    <p class="section-description">
+      My university activities, career preparation,
+      projects and learning progress.
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>Profile & Portfolio Development</h3>
+
+        <ul>
+          <li>Prepared and updated my CV.</li>
+          <li>Created my GitHub profile.</li>
+          <li>Developed my personal portfolio website.</li>
+          <li>Organised certificates and presentations.</li>
+        </ul>
+
+        <a href="#" class="btn btn-outline" id="weeklyCV">
+          View CV ↗
+        </a>
+
+        <a href="#" class="btn btn-outline" id="weeklyGitHub">
+          View GitHub Profile ↗
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Job Preparation</h3>
+
+        <ul>
+          <li>Exploring suitable job opportunities.</li>
+          <li>Improving my professional CV.</li>
+          <li>Preparing a professional cover letter.</li>
+          <li>Developing communication and technical skills.</li>
+        </ul>
+
+        <a href="#" class="btn btn-outline" id="coverLetter">
+          View Cover Letter ↗
+        </a>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Programming & Technical Learning</h3>
+
+        <ul>
+          <li>Practising HTML, CSS and JavaScript.</li>
+          <li>Learning Python and Java programming.</li>
+          <li>Studying computer architecture and networks.</li>
+          <li>Developing practical programming projects.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>AI & Business Technology</h3>
+
+        <ul>
+          <li>Exploring Artificial Intelligence.</li>
+          <li>Learning about automation and AI applications.</li>
+          <li>Developing the NovaGrowth AI Agency project.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="section-description">
+      More weekly activities and learning reflections
+      will be added as I continue my studies.
+    </p>
+
   </div>
 </section>
 
@@ -459,12 +681,12 @@ footer {
 <section id="skills">
   <div class="container">
 
-    <div class="section-label">What I Learn</div>
+    <div class="section-label">What I am learning</div>
     <h2 class="section-title">Technical Skills</h2>
 
     <p class="section-description">
       Technologies and subjects I am learning and practising
-      through my university studies and projects.
+      through university studies and personal projects.
     </p>
 
     <div class="panel">
@@ -488,235 +710,26 @@ footer {
   </div>
 </section>
 
-<!-- CERTIFICATES -->
-
-<section id="certifications">
-  <div class="container">
-
-    <div class="section-label">Achievements</div>
-    <h2 class="section-title">Certifications & Presentations</h2>
-
-    <p class="section-description">
-      Explore my 11 certificates and their corresponding
-      PowerPoint presentations.
-    </p>
-
-    <div class="grid" id="certificateContainer"></div>
-
-  </div>
-</section>
-
-<!-- CLASS ACTIVITIES -->
-
-<section id="activities">
-  <div class="container">
-
-    <div class="section-label">University Learning</div>
-    <h2 class="section-title">Class Activities</h2>
-
-    <p class="section-description">
-      Practical tasks, assignments and activities completed
-      during my Computer Systems studies.
-    </p>
-
-    <div class="grid">
-
-      <div class="card">
-        <h3>Programming</h3>
-        <p>
-          Learning programming concepts, loops, methods,
-          arrays and problem-solving techniques.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Computer Architecture</h3>
-        <p>
-          Studying processor operations, instruction execution
-          and computer architecture concepts.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Computer Networks</h3>
-        <p>
-          Learning networking fundamentals and communication
-          between computer systems.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Physics & Mathematics</h3>
-        <p>
-          Practising mathematical calculations, vectors,
-          equations and physics problems.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-
-<section id="projects">
-  <div class="container">
-
-    <div class="section-label">My Work</div>
-    <h2 class="section-title">Projects</h2>
-
-    <p class="section-description">
-      Projects developed as part of my learning journey
-      and practical experience.
-    </p>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="project-number">PROJECT 01</div>
-        <h3>Personal Portfolio Website</h3>
-        <p>
-          A responsive personal portfolio built with HTML
-          and CSS to present my education, skills,
-          certificates and projects.
-        </p>
-
-        <a class="btn btn-outline"
-           href="https://github.com/daisymathewv-web"
-           target="_blank"
-           rel="noopener">
-          GitHub Profile
-        </a>
-      </div>
-
-      <div class="card">
-        <div class="project-number">PROJECT 02</div>
-        <h3>NovaGrowth AI Agency</h3>
-        <p>
-          An AI-powered marketing and business growth agency
-          project focused on artificial intelligence,
-          business automation and digital solutions.
-        </p>
-
-        <span class="skill-tag">AI</span>
-        <span class="skill-tag">Automation</span>
-        <span class="skill-tag">Web Development</span>
-      </div>
-
-      <div class="card">
-        <div class="project-number">PROJECT 03</div>
-        <h3>Web Development Practice</h3>
-        <p>
-          Practical website development activities using
-          HTML, CSS and JavaScript.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- HOMEWORK -->
-
-<section id="homework">
-  <div class="container">
-
-    <div class="section-label">Academic Work</div>
-    <h2 class="section-title">Homework & Assignments</h2>
-
-    <p class="section-description">
-      A place to organize university homework, programming
-      exercises and assignment submissions.
-    </p>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>No.</th>
-            <th>Subject</th>
-            <th>Activity</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td>01</td>
-            <td>Programming</td>
-            <td>Programming exercises</td>
-            <td>Learning</td>
-          </tr>
-
-          <tr>
-            <td>02</td>
-            <td>Computer Architecture</td>
-            <td>Instruction pipeline exercises</td>
-            <td>Learning</td>
-          </tr>
-
-          <tr>
-            <td>03</td>
-            <td>Computer Networks</td>
-            <td>Networking assignments</td>
-            <td>Learning</td>
-          </tr>
-
-          <tr>
-            <td>04</td>
-            <td>Web Development</td>
-            <td>HTML and CSS projects</td>
-            <td>Learning</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-  </div>
-</section>
-
-<!-- CV -->
-
-<section id="cv">
-  <div class="container">
-
-    <div class="section-label">My Resume</div>
-    <h2 class="section-title">Curriculum Vitae</h2>
-
-    <div class="panel">
-      <h3>My CV</h3>
-
-      <p>
-        View or download my curriculum vitae to learn more
-        about my education, skills and experience.
-      </p>
-
-      <a class="btn" id="viewCV" target="_blank" rel="noopener">
-        View CV
-      </a>
-
-      <a class="btn btn-outline" id="downloadCV" download>
-        Download CV
-      </a>
-    </div>
-
-  </div>
-</section>
-
 <!-- CONTACT -->
 
 <section id="contact">
   <div class="container">
 
-    <div class="section-label">Get In Touch</div>
-    <h2 class="section-title">Let's Connect</h2>
+    <div class="section-label">Let's connect</div>
+    <h2 class="section-title">Contact Me</h2>
 
     <p class="section-description">
-      Feel free to contact me for opportunities,
-      collaborations or professional connections.
+      Feel free to connect with me for opportunities,
+      collaborations and professional connections.
     </p>
 
     <div class="contact-grid">
+
+      <div class="contact-card">
+        <h3>Daisy Mathew</h3>
+        <p>Computer Systems Student</p>
+        <p>Riga, Latvia</p>
+      </div>
 
       <div class="contact-card">
         <h3>Email</h3>
@@ -730,21 +743,15 @@ footer {
         <a href="https://github.com/daisymathewv-web"
            target="_blank"
            rel="noopener">
-          Visit My GitHub
+          Visit My GitHub ↗
         </a>
       </div>
 
       <div class="contact-card">
-        <h3>LinkedIn</h3>
-        <p>Connect with me professionally.</p>
-        <a href="mailto:daisymathewv@gmail.com">
-          Contact me for my profile
+        <h3>Curriculum Vitae</h3>
+        <a href="#" id="contactCV">
+          View My CV ↗
         </a>
-      </div>
-
-      <div class="contact-card">
-        <h3>Location</h3>
-        <p>Riga, Latvia</p>
       </div>
 
     </div>
@@ -758,11 +765,28 @@ footer {
   <p>Designed and developed with HTML, CSS and JavaScript.</p>
 </footer>
 
-<!-- CERTIFICATE, PPT AND CV LINKS -->
+<!-- JAVASCRIPT -->
 
 <script>
 
-// All files are in the same folder as index.html.
+// Repository and website addresses
+// The repository name is taken from your GitHub screenshot.
+
+const websiteURL = window.location.href.split("#")[0];
+
+const githubUser =
+  window.location.hostname.split(".")[0];
+
+const repositoryName = "Daisy-Mathew-s-Portfolio";
+
+const repositoryURL =
+  `https://github.com/${githubUser}/${repositoryName}`;
+
+const githubProfile =
+  `https://github.com/${githubUser}`;
+
+// All certificate and presentation files are
+// in the same folder as index.html.
 
 const certificateContainer =
   document.getElementById("certificateContainer");
@@ -775,7 +799,7 @@ for (let i = 1; i <= 11; i++) {
   const certificateURL = certificateFile;
 
   const presentationURL =
-    new URL(presentationFile, window.location.href).href;
+    new URL(presentationFile, websiteURL).href;
 
   const officeViewer =
     "https://view.officeapps.live.com/op/view.aspx?src=" +
@@ -786,12 +810,14 @@ for (let i = 1; i <= 11; i++) {
   card.className = "certificate-card";
 
   card.innerHTML = `
-    <a href="${certificateURL}" target="_blank" rel="noopener">
+    <a href="${certificateURL}"
+       target="_blank"
+       rel="noopener">
       <img
         src="${certificateURL}"
         alt="Certificate ${i}"
         loading="lazy"
-      >
+        onerror="this.alt='Certificate image could not be loaded';">
     </a>
 
     <h3>Certificate ${i}</h3>
@@ -809,23 +835,48 @@ for (let i = 1; i <= 11; i++) {
        rel="noopener">
        View PPT
     </a>
+
+    <a class="btn btn-outline"
+       href="${presentationFile}"
+       download>
+       Download PPT
+    </a>
   `;
 
   certificateContainer.appendChild(card);
 }
 
-// CV LINK
-
+// CV file in the main repository folder
 const cvFile = "DAISY UPDATED CV 2026.pdf .pdf";
 
 const cvURL = new URL(
   cvFile,
-  window.location.href
+  websiteURL
 ).href;
 
-document.getElementById("viewCV").href = cvURL;
+// Connect all CV buttons
+document.getElementById("heroCV").href = cvURL;
+document.getElementById("weeklyCV").href = cvURL;
+document.getElementById("contactCV").href = cvURL;
 
-document.getElementById("downloadCV").href = cvURL;
+// Cover letter file
+const coverLetterURL = new URL(
+  "cover letter.docx",
+  websiteURL
+).href;
+
+document.getElementById("coverLetter").href =
+  coverLetterURL;
+
+// GitHub links
+document.getElementById("weeklyGitHub").href =
+  githubProfile;
+
+document.getElementById("portfolioSource").href =
+  repositoryURL;
+
+document.getElementById("campusBiteLink").href =
+  repositoryURL + "/tree/main/CampusBite";
 
 </script>
 
